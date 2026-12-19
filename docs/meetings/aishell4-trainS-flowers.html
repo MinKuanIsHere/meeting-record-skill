@@ -1,0 +1,4156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="鮮花知識直播討論 · Meeting Record">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<title>鮮花知識直播討論 · Meeting Record</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/home.css">
+<link rel="stylesheet" href="../assets/explorer.css">
+</head><body><a class="skip" href="#content">跳至主要內容</a>
+<header class="site-header">
+<a class="brand" href="../index.html">MR<span>/</span>01</a>
+<nav aria-label="主要導覽">
+<a href="../index.html#vault-demo">Vault 範例</a>
+<a href="../index.html#workflow">五步方法</a>
+<a href="../index.html#sources">資料來源</a>
+<a href="../index.html#workflow">使用說明 <span class="arrow">↗</span></a>
+</nav></header>
+<details class="sample-menu"><summary>切換樣本 / 4 筆公開語料</summary><nav><a href="aishell4-test-L-prop.html" class="other-sample">01 小區物業管理會議</a><a href="aishell4-trainM-realestate.html" class="other-sample">02 房產銷售業務會議</a><a href="aishell4-trainS-flowers.html" class="other-sample current" aria-current="page">03 鮮花知識直播討論</a><a href="wikitongues.html" class="other-sample">04 WIKITONGUES 公開對話</a></nav></details>
+<main id="content" class="detail-main"><a class="back" href="../index.html#vault-demo">← 返回 vault 示範</a>
+<div class="detail-heading"><span class="serial">/03</span><div><span class="eyebrow">AISHELL-4 · SOURCE & DRAFT</span><h1>鮮花知識直播討論</h1></div></div>
+<p class="lead">主持人邀請鮮花博主說明花期、乾花與玫瑰花語，延伸直播銷售時如何結合花語與購買引導。</p>
+<span class="draft-pill">STATUS: DRAFT · 待人工核對</span>
+<dl class="source-bar"><div><dt>原始資料集</dt><dd><a href="https://huggingface.co/datasets/AISHELL/AISHELL-4" target="_blank" rel="noopener noreferrer">AISHELL-4 <span class="arrow">↗</span></a></dd></div><div><dt>本次片段</dt><dd>起始 00:00，取前 240 秒</dd></div><div><dt>發言者資訊</dt><dd>5（依所附 TextGrid；非 ASR diarization）</dd></div><div><dt>原始標註</dt><dd>train_S/TextGrid/20200807_S_R001S02C01</dd></div></dl>
+<section class="quality-panel"><h2>這一頁能證明什麼？</h2>
+<p>本頁保留實際 ASR 輸出與依其整理的草稿；不是記錄人聽打稿，更不是已核准決議。花名、消費用語等辨識有錯字；講者點名與 TextGrid 標籤的對應均屬未驗證推定。</p><p class="small-note">原始草稿有 1 個保留模板用的空白核取框；未辨識出真正負責人或截止日期，網站不把它當作已確認待辦。</p></section>
+<section class="detail-copy"><h2>資料描述</h2>
+<dl class="source-description"><dt>場景</dt><dd>知識分享與問答</dd><dt>語音來源</dt><dd>AISHELL-4 contributors</dd><dt>原始全長</dt><dd>37 分 14 秒（依 TextGrid 最末時間；非本次處理全長）</dd><dt>音訊格式</dt><dd>原始 FLAC；本次以 ffmpeg 轉為 16 kHz / mono / s16 WAV</dd><dt>發言者／標籤</dt><dd>001-F、002-M、004-F、005-F、006-F</dd><dt>授權與標示</dt><dd>AISHELL-4 來源頁所載 Apache-2.0；第三方使用者仍須確認各自使用情境及來源條款。</dd></dl>
+<h3>如何取得音訊與重現</h3><p>本 repo 不附音檔。從上方原始資料來源取得，再以如下命令製作同型輸入。不要直接拿 TextGrid 文字冒充模型輸出。</p><details class="reproduce"><summary>展開重現方法</summary><div><pre><code># 取得所選會議；下載工具建議放在獨立 venv
+uv venv .download-venv --python 3.11
+uv pip install --python .download-venv/bin/python huggingface_hub
+.download-venv/bin/python -c &#x27;from huggingface_hub import hf_hub_download; \
+  print(hf_hub_download(repo_id=&quot;AISHELL/AISHELL-4&quot;, filename=&quot;train_S/wav/20200807_S_R001S02C01.flac&quot;, repo_type=&quot;dataset&quot;))&#x27;
+
+# 把取得的原始 flac 位置代入 -i；試驗只取前 240 秒
+ffmpeg -y -i input.flac -t 240 -ar 16000 -ac 1 -sample_fmt s16 meeting.wav
+&quot;${XDG_DATA_HOME:-$HOME/.local/share}/meeting-record/.venv/bin/python&quot; \
+  scripts/transcribe.py meeting.wav --engine local --model small --language zh \
+  --threads 4 --output-prefix meeting</code></pre><p>TextGrid / rttm 的原始標註路徑：<code>train_S/TextGrid/20200807_S_R001S02C01</code>；不是本次 ASR 的輸入。生成的 `meeting-transcript.md` / `.json` 是模型直接輸出，minutes.md 是後續依證據整理的草稿。</p></div></details>
+<div class="model-strip"><span>faster-whisper 1.2.1 | small</span><span>CTranslate2 4.9.4</span><span>CPU int8 · 4 threads</span><span>VAD + word timestamps</span></div>
+<p class="small-note">language: zh · 未執行 pyannote / diarization。79 ASR segments；單次 elapsed 144.764 sec，僅當時短音檔環境數字，不是完整語料基準。</p>
+<p class="attribution">原始 AISHELL-4 語料及文本依所屬來源條款。本 skill 程式 MIT；不把資料或衍生語音文稿宣稱整體 MIT。</p></section>
+<section class="minutes-section"><div class="section-label"><span>01</span><h2>會議紀錄草稿</h2><small>依 actual ASR 整理 · 未自行核准</small></div><article class="markdown-body">
+<aside class="note">草稿，待人工確認</aside>
+<aside class="note">本紀錄由 AI 整理；不清楚或缺乏證據的欄位不可當作已確認事實。</aside>
+<h1 id="minutes-3">鮮花知識直播討論會議 — AISHELL-4 測試樣本（asr-driven 草稿）</h1>
+<aside class="note">本紀錄由 AI 依 faster-whisper small 對 AISHELL-4 train_S/20200807_S_R001S02C01 前 240 秒音訊辨識後整理，僅用於驗證 meeting-record skill 流程。本案材質為直播討論，非典型決策會議，議程偏問答互動；ASR 對「勿忘我」「康乃馨」「玫瑰花語」等花名與成語辨識有錯字，請以原音訊為準。</aside>
+<h2 id="minutes-7">會議資訊</h2>
+<p class="list-item depth-0">會議名稱：鮮花博主知識分享與直播問答（依逐字稿推定）</p>
+<p class="list-item depth-0">日期：未提供（音檔標示 20200807 為容器 ID，非真實會議日期）</p>
+<p class="list-item depth-0">時間：未提供</p>
+<p class="list-item depth-0">地點／線上連結：未提供；內容提及抖音、快手、微視等直播平台，疑為線上多方連線會議</p>
+<p class="list-item depth-0">主持人：002（開場宣佈；依 TextGrid 標為 006-F）</p>
+<p class="list-item depth-0">記錄人：AI 整理草稿，待人工確認</p>
+<p class="list-item depth-0">出席者／發言者：</p>
+<p class="list-item depth-1">002（主持人；TextGrid 標示 006-F）</p>
+<p class="list-item depth-1">007 鮮花博主（TextGrid 標示 001-F）</p>
+<p class="list-item depth-1">008 抖音代理商（TextGrid 標示 005-F）</p>
+<p class="list-item depth-1">010 快手代理商（TextGrid 標示 002-M）</p>
+<p class="list-item depth-1">011 微視經銷商（TextGrid 標示 004-F）</p>
+<p class="list-continuation">上述編號「002–011」為錄音開場時各方自我點名 ID；TextGrid 標示的 001-F/002-M/004-F/005-F/006-F 是 HF 內部 speaker label，本 ASR 未執行 diarization，兩者對應僅依點名順序推定，<strong>未驗證</strong>。</p>
+<p class="list-item depth-0">缺席者：未提供</p>
+<h2 id="minutes-25">摘要</h2>
+<p>主持人（002）介紹各方後，邀請鮮花博主（007）為大家解答鮮花知識，並開放提問 [00:00:23–00:00:35]。 鮮花博主開場介紹不同花的花期差：康乃馨花期長、玫瑰花期短；麥稈菊、勿忘我、滿天星等乾燥後仍保持鮮豔，可做乾花 [00:00:38–00:01:18]；加上小裝飾品的應用，呼籲大家有需要可一起學習探討 [00:01:18–00:01:30]。 抖音代理商（008）追問：旗下賣花直播主賣的多為玫瑰、康乃馨等普通花，想了解有什麼「好養又好賣」的品種 [00:01:30–00:02:00]。 鮮花博主回應：玫瑰、康乃馨本身即常見、好養、好賣；雖然玫瑰有刺，但香味馥郁，且象徵愛情 [00:02:01–00:02:12]，並提出直播時不可只展示花，要結合<strong>花語</strong>與含義（一枝一生一世；兩枝成雙成對；十九枝愛你到最高點；二十五枝等）[00:02:28–00:02:50]，藉此促進銷售。 後段討論購買數量與對象（女友年齡、結婚年數）的會客策略 [00:02:51–00:03:20]，並提出「賣花是引導螢火」，讓顧客看到屋裡有花就想讓自己家也有百合香、玫瑰美 [00:03:28–00:04:00]。段落終止於此，未見論題終結或決議。</p>
+<h2 id="minutes-33">議程（依逐字稿推定）</h2>
+<p class="list-item depth-0">各方點名與主持人開場（00:00–00:00:35）</p>
+<p class="list-item depth-0">鮮花博主介紹花期與乾花（00:00:38–00:01:18）</p>
+<p class="list-item depth-0">開放提問、共同探討（00:01:18–00:01:30）</p>
+<p class="list-item depth-0">議題一：好養又好賣的花種 + 玫瑰花語行銷（00:01:30–00:03:20）</p>
+<p class="list-item depth-0">銷售引導與花束數量策略（00:03:20–00:04:00）</p>
+<h2 id="minutes-41">討論主題</h2>
+<h3 id="minutes-43">1. 花期與乾花應用</h3>
+<p class="list-item depth-0">重點發言：鮮花博主介紹康乃馨、玫瑰花期之比較，以及麥稈菊、勿忘我、滿天星做乾花的應用 [00:00:38–00:01:18]</p>
+<p class="list-item depth-0">依據：ASR 逐字稿 [00:00:38–00:01:18]</p>
+<h3 id="minutes-48">2. 議題一：好養又好賣的花種</h3>
+<p class="list-item depth-0">提問：抖音代理商（008）表示旗下主播多賣玫瑰、康乃馨，覺得普通，希望知道有什麼「好養又好賣」的 [00:01:30–00:02:00]</p>
+<p class="list-item depth-0">回應：鮮花博主釐清「玫瑰、康乃馨其實都是很常見、也很深受大眾喜歡的，也比較好養好賣」；呼籲結合花語銷售 [00:02:01–00:02:28]</p>
+<p class="list-item depth-0">依據：ASR 逐字稿 [00:01:30–00:02:28]</p>
+<h3 id="minutes-54">3. 花語與直播話術</h3>
+<p class="list-item depth-0">重重重點發言：「一枝代表一生一世；兩枝成雙成對；……19 枝花是愛你到最高點」[00:02:37–00:02:47]；「我們可以在就是做直播的時候，不單單只是展示這個花，我們也可以把這個花語告訴大家」[00:02:28–00:02:37]</p>
+<p class="list-item depth-0">依據：ASR 逐字稿 [00:02:28–00:02:50]</p>
+<h3 id="minutes-59">4. 購買引導與客層對應</h3>
+<p class="list-item depth-0">重點發言：與會者討論「根據女朋友的年齡」、「給你妻子的……結婚那個中年」、究竟要買 1 枝還是 19 枝的引導 [00:02:51–00:03:20]</p>
+<p class="list-item depth-0">後段（主播延伸）：「賣花是引導螢火（疑 ASR 錯字，原音可能為『消費』）」、「路過告訴他們有花的家屋子跟沒有花的屋子不一樣……百合的香味、玫瑰的美麗，那麼這家就平添很多的生氣和色彩」[00:03:28–00:03:55]</p>
+<p class="list-item depth-0">依據：ASR 逐字稿 [00:02:51–00:03:55]</p>
+<h2 id="minutes-65">決議事項</h2>
+<p>未辨識出決議。本案為直播知識分享，幾乎無決策需求；與會者未提案表決或簽認任何事項。</p>
+<h2 id="minutes-69">Action items</h2>
+<p>未辨識出明確 action items。下方保留結構；如需補充請以原音訊核對後填寫。</p>
+<p class="task depth-0"><label class="task-placeholder"><input type="checkbox" disabled>（未辨識出明確 action items；如需補充請列出負責人與期限）</label></p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>負責人</th><th>截止日期</th><th>完成條件</th><th>來源</th></tr></thead><tbody>
+<tr><td>—</td><td>未指派</td><td>未提供，需確認</td><td>待人工核對原音訊</td><td>—</td></tr>
+</tbody></table></div>
+<h2 id="minutes-79">待釐清事項</h2>
+<p class="list-item depth-0">ASR 多處同音字／語流辨識錯誤（例：「003舉用快手/快手代理商」、「威士經銷商/微視經銷商」、「麥表菊/麥稈菊」、「烏王我/勿忘我」、「玫瑞拉、康奈興/玫瑰啦、康乃馨啦」、「好慢/好賣」、「預議/寓意」、「引導螢火/引導消費」），引用前需核對原音訊</p>
+<p class="list-item depth-0">「19枝」vs「25枝」的花語對應錄音中提到但未完整定義；本案未補完</p>
+<p class="list-item depth-0">開場「002就是007鮮花博主」「008抖音代理商」等點名依 TextGrid 為 speaker ID 自稱，但同一句也可能將 002 與「主持人」綁定；多重對應可能</p>
+<p class="list-item depth-0">與會者真實姓名、公司、聯絡方式均未提及</p>
+<p class="list-item depth-0">音檔標示 20200807 為容器 ID，非真實會議日期</p>
+<p class="list-item depth-0">ASR 未執行 diarization，發言者編號對應為推定未驗證</p>
+<h2 id="minutes-88">下次會議</h2>
+<p>未提供，無法由現有資料確認。</p>
+<h2 id="minutes-92">來源與原始資料</h2>
+<p class="list-item depth-0">逐字稿：<a href="#transcript">本頁下方完整 ASR 逐字稿</a>。</p>
+<p class="list-item depth-0">會議錄音：公開 demo 僅提供原始語料來源與取樣說明，未內嵌音訊。</p>
+</article></section>
+<section id="transcript" class="transcript-section"><div class="section-label"><span>02</span><h2>逐字稿與參考文字</h2></div>
+<details class="document-fold" open><summary><span>完整 ASR 逐字稿</span><small>79 segments · 不修正辨識錯字</small></summary><div class="details-body">
+<p class="notice">時間戳與辨識文字保留模型輸出，不補造 Speaker。模型參數請見上方資料描述。</p>
+<div class="transcript-content"><p class="list-item depth-0">原始語料：train_S/wav/20200807_S_R001S02C01.flac</p>
+<p class="list-item depth-0">本逐字稿由 AI 辨識，請與原語音核對；時間戳以小數秒為準。</p>
+<div class="transcript-row"><span class="timestamp">00:00:07 <span class="range">→</span> 00:00:10</span><span class="utterance">002就是007鲜花博主</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:11 <span class="range">→</span> 00:00:15</span><span class="utterance">008抖音代理商</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:17 <span class="range">→</span> 00:00:19</span><span class="utterance">010举用快手代理商</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:19 <span class="range">→</span> 00:00:22</span><span class="utterance">011威士经销商</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:23 <span class="range">→</span> 00:00:27</span><span class="utterance">好 今天有些请到了我们的鲜花博主</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:27 <span class="range">→</span> 00:00:31</span><span class="utterance">来为我们解答一些关于鲜花上的知识</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:32 <span class="range">→</span> 00:00:33</span><span class="utterance">各位都有什么想问的</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:33 <span class="range">→</span> 00:00:35</span><span class="utterance">可以问我们的鲜花博主</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:38 <span class="range">→</span> 00:00:41</span><span class="utterance">鮮花有的是花线是不一样的</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:41 <span class="range">→</span> 00:00:45</span><span class="utterance">有的花线比较长,就像康乃馨有的花线比较短</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:45 <span class="range">→</span> 00:00:51</span><span class="utterance">像玫瑰有的花是干花可以做干花用的</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:51 <span class="range">→</span> 00:00:53</span><span class="utterance">比如像麦表菊,虽然干了</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:53 <span class="range">→</span> 00:00:56</span><span class="utterance">依然是保持得很鲜艳的样子</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:56 <span class="range">→</span> 00:00:58</span><span class="utterance">还是可以做干花用的</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:59 <span class="range">→</span> 00:01:02</span><span class="utterance">还有能做干花像乌王我</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:03 <span class="range">→</span> 00:01:05</span><span class="utterance">对这种满精心的都可以做干花</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:05 <span class="range">→</span> 00:01:12</span><span class="utterance">或者说在家具里是用一些小小小心思做一些小装饰品</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:12 <span class="range">→</span> 00:01:14</span><span class="utterance">鲜艳的时候做配花</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:14 <span class="range">→</span> 00:01:15</span><span class="utterance">等它干的时候</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:15 <span class="range">→</span> 00:01:18</span><span class="utterance">依然可以就像标本一样</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:18 <span class="range">→</span> 00:01:23</span><span class="utterance">但是我看了一些小装饰品他们做的也很不错</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:23 <span class="range">→</span> 00:01:25</span><span class="utterance">根据大家的需要</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:25 <span class="range">→</span> 00:01:28</span><span class="utterance">如果有什么小资讯的话</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:28 <span class="range">→</span> 00:01:30</span><span class="utterance">今天我们可以一起学习探讨</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:30 <span class="range">→</span> 00:01:32</span><span class="utterance">好 我再有一个问题</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:32 <span class="range">→</span> 00:01:38</span><span class="utterance">我们旗下这种卖鲜花的直播</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:38 <span class="range">→</span> 00:01:40</span><span class="utterance">博主也是比较多的</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:40 <span class="range">→</span> 00:01:42</span><span class="utterance">但是我看他们呢</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:42 <span class="range">→</span> 00:01:50</span><span class="utterance">这些卖的鲜花像玫瑞拉 康乃兴这些东西</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:50 <span class="range">→</span> 00:01:54</span><span class="utterance">我觉得他们就是比较通</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:54 <span class="range">→</span> 00:01:58</span><span class="utterance">我想说就是有什么花就是比较好养</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:58 <span class="range">→</span> 00:02:00</span><span class="utterance">又比较好卖的吗</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:01 <span class="range">→</span> 00:02:11</span><span class="utterance">其实你刚才说到这五连五花,特买新玫瑰花其实都是很常见,也很深受大众喜欢的,也比较好养,也好慢</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:12 <span class="range">→</span> 00:02:19</span><span class="utterance">玫瑰花虽然还有刺,但是它的香味富裕,而且玫瑰一直象征着爱情</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:19 <span class="range">→</span> 00:02:24</span><span class="utterance">不丹丹是送给亲人爱人的</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:25 <span class="range">→</span> 00:02:28</span><span class="utterance">也可以在很多的地方用到</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:28 <span class="range">→</span> 00:02:30</span><span class="utterance">我们可以在做直播的时候</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:31 <span class="range">→</span> 00:02:35</span><span class="utterance">不丹丹只是展示这个花</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:35 <span class="range">→</span> 00:02:37</span><span class="utterance">我们也可以把这个花语告诉大家</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:37 <span class="range">→</span> 00:02:40</span><span class="utterance">比如说一只代表着一生一世</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:40 <span class="range">→</span> 00:02:42</span><span class="utterance">两只代表成双成罪</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:42 <span class="range">→</span> 00:02:44</span><span class="utterance">三只花是代表什么</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:44 <span class="range">→</span> 00:02:47</span><span class="utterance">包括十九只 二十五只</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:47 <span class="range">→</span> 00:02:50</span><span class="utterance">19枝花是爱你到最高点</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:50 <span class="range">→</span> 00:02:51</span><span class="utterance">其实在卖的时候</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:51 <span class="range">→</span> 00:02:53</span><span class="utterance">如果是一枝</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:53 <span class="range">→</span> 00:02:55</span><span class="utterance">虽然是说它的预议很好</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:55 <span class="range">→</span> 00:02:56</span><span class="utterance">是一心一意</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:56 <span class="range">→</span> 00:02:57</span><span class="utterance">对吧</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:57 <span class="range">→</span> 00:02:58</span><span class="utterance">或者说一生一世</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:58 <span class="range">→</span> 00:03:00</span><span class="utterance">但是如果十一枝</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:00 <span class="range">→</span> 00:03:01</span><span class="utterance">对不对</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:01 <span class="range">→</span> 00:03:03</span><span class="utterance">19枝是爱你到最高点</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:03 <span class="range">→</span> 00:03:05</span><span class="utterance">如果是条件</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:05 <span class="range">→</span> 00:03:05</span><span class="utterance">经营条件</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:05 <span class="range">→</span> 00:03:07</span><span class="utterance">稍微允许一点的话</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:07 <span class="range">→</span> 00:03:09</span><span class="utterance">它可能会买19枝</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:09 <span class="range">→</span> 00:03:11</span><span class="utterance">或者根据女朋友的年龄</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:11 <span class="range">→</span> 00:03:13</span><span class="utterance">或者给你妻子的</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:13 <span class="range">→</span> 00:03:14</span><span class="utterance">他们结婚那个中年</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:16 <span class="range">→</span> 00:03:20</span><span class="utterance">如果说可以卖出去一大树</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:20 <span class="range">→</span> 00:03:21</span><span class="utterance">为什么只卖一只呢</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:21 <span class="range">→</span> 00:03:25</span><span class="utterance">让他把那个花语告诉购花人</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:25 <span class="range">→</span> 00:03:26</span><span class="utterance">想买花的人</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:28 <span class="range">→</span> 00:03:30</span><span class="utterance">就是促进消费吧</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:30 <span class="range">→</span> 00:03:32</span><span class="utterance">让想买花的人多买花</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:32 <span class="range">→</span> 00:03:35</span><span class="utterance">让不想买花的人买一只花</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:35 <span class="range">→</span> 00:03:37</span><span class="utterance">你要路过告诉他们</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:37 <span class="range">→</span> 00:03:42</span><span class="utterance">有花的家屋子跟没有花的屋子不一样</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:42 <span class="range">→</span> 00:03:44</span><span class="utterance">我们一进家之后</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:44 <span class="range">→</span> 00:03:45</span><span class="utterance">有百合的香味</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:45 <span class="range">→</span> 00:03:47</span><span class="utterance">有玫瑰的美麗</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:47 <span class="range">→</span> 00:03:49</span><span class="utterance">那么这家就平天了</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:49 <span class="range">→</span> 00:03:51</span><span class="utterance">很多的生气和色彩</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:51 <span class="range">→</span> 00:03:53</span><span class="utterance">让每一个人都觉得</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:53 <span class="range">→</span> 00:03:55</span><span class="utterance">我们家也要有些话</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:56 <span class="range">→</span> 00:03:57</span><span class="utterance">其实是一个引导</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:57 <span class="range">→</span> 00:03:58</span><span class="utterance">引导小贝</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:58 <span class="range">→</span> 00:03:59</span><span class="utterance">不是说需要</span></div></div>
+</div></details>
+<details class="raw-json"><summary>展開原始分段 JSON</summary><p class="small-note">此原始 JSON 保留實際 ASR 分段、words、時間戳及模型參數；公開版的 source_audio 換成原始語料路徑並加 publication_note，避免含開發機路徑。將來放私人語料前仍需另做路徑與敏感資訊審查。</p><pre><code>
+{
+  &quot;schema_version&quot;: 1,
+  &quot;source_audio&quot;: &quot;train_S/wav/20200807_S_R001S02C01.flac&quot;,
+  &quot;engine&quot;: &quot;local&quot;,
+  &quot;model&quot;: &quot;small&quot;,
+  &quot;language&quot;: &quot;zh&quot;,
+  &quot;duration&quot;: 240.0,
+  &quot;speaker_labels&quot;: &quot;not executed&quot;,
+  &quot;elapsed_seconds&quot;: 144.764,
+  &quot;segments&quot;: [
+    {
+      &quot;start&quot;: 7.31,
+      &quot;end&quot;: 10.93,
+      &quot;text&quot;: &quot;002就是007鲜花博主&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 7.31,
+          &quot;end&quot;: 7.39,
+          &quot;word&quot;: &quot;00&quot;
+        },
+        {
+          &quot;start&quot;: 7.39,
+          &quot;end&quot;: 7.67,
+          &quot;word&quot;: &quot;2&quot;
+        },
+        {
+          &quot;start&quot;: 7.67,
+          &quot;end&quot;: 8.05,
+          &quot;word&quot;: &quot;就是&quot;
+        },
+        {
+          &quot;start&quot;: 8.05,
+          &quot;end&quot;: 9.73,
+          &quot;word&quot;: &quot;00&quot;
+        },
+        {
+          &quot;start&quot;: 9.73,
+          &quot;end&quot;: 10.03,
+          &quot;word&quot;: &quot;7&quot;
+        },
+        {
+          &quot;start&quot;: 10.03,
+          &quot;end&quot;: 10.35,
+          &quot;word&quot;: &quot;鲜&quot;
+        },
+        {
+          &quot;start&quot;: 10.35,
+          &quot;end&quot;: 10.53,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 10.53,
+          &quot;end&quot;: 10.71,
+          &quot;word&quot;: &quot;博&quot;
+        },
+        {
+          &quot;start&quot;: 10.71,
+          &quot;end&quot;: 10.93,
+          &quot;word&quot;: &quot;主&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 11.85,
+      &quot;end&quot;: 15.55,
+      &quot;text&quot;: &quot;008抖音代理商&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 11.85,
+          &quot;end&quot;: 12.29,
+          &quot;word&quot;: &quot;00&quot;
+        },
+        {
+          &quot;start&quot;: 12.29,
+          &quot;end&quot;: 12.73,
+          &quot;word&quot;: &quot;8&quot;
+        },
+        {
+          &quot;start&quot;: 12.73,
+          &quot;end&quot;: 14.15,
+          &quot;word&quot;: &quot;抖&quot;
+        },
+        {
+          &quot;start&quot;: 14.15,
+          &quot;end&quot;: 14.49,
+          &quot;word&quot;: &quot;音&quot;
+        },
+        {
+          &quot;start&quot;: 14.49,
+          &quot;end&quot;: 15.13,
+          &quot;word&quot;: &quot;代&quot;
+        },
+        {
+          &quot;start&quot;: 15.13,
+          &quot;end&quot;: 15.31,
+          &quot;word&quot;: &quot;理&quot;
+        },
+        {
+          &quot;start&quot;: 15.31,
+          &quot;end&quot;: 15.55,
+          &quot;word&quot;: &quot;商&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 17.29,
+      &quot;end&quot;: 19.09,
+      &quot;text&quot;: &quot;010举用快手代理商&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 17.29,
+          &quot;end&quot;: 17.73,
+          &quot;word&quot;: &quot;0&quot;
+        },
+        {
+          &quot;start&quot;: 17.73,
+          &quot;end&quot;: 17.91,
+          &quot;word&quot;: &quot;10&quot;
+        },
+        {
+          &quot;start&quot;: 17.91,
+          &quot;end&quot;: 18.09,
+          &quot;word&quot;: &quot;举&quot;
+        },
+        {
+          &quot;start&quot;: 18.09,
+          &quot;end&quot;: 18.21,
+          &quot;word&quot;: &quot;用&quot;
+        },
+        {
+          &quot;start&quot;: 18.21,
+          &quot;end&quot;: 18.41,
+          &quot;word&quot;: &quot;快&quot;
+        },
+        {
+          &quot;start&quot;: 18.41,
+          &quot;end&quot;: 18.61,
+          &quot;word&quot;: &quot;手&quot;
+        },
+        {
+          &quot;start&quot;: 18.61,
+          &quot;end&quot;: 18.77,
+          &quot;word&quot;: &quot;代&quot;
+        },
+        {
+          &quot;start&quot;: 18.77,
+          &quot;end&quot;: 18.89,
+          &quot;word&quot;: &quot;理&quot;
+        },
+        {
+          &quot;start&quot;: 18.89,
+          &quot;end&quot;: 19.09,
+          &quot;word&quot;: &quot;商&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 19.57,
+      &quot;end&quot;: 22.89,
+      &quot;text&quot;: &quot;011威士经销商&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 19.57,
+          &quot;end&quot;: 20.01,
+          &quot;word&quot;: &quot;0&quot;
+        },
+        {
+          &quot;start&quot;: 20.01,
+          &quot;end&quot;: 20.31,
+          &quot;word&quot;: &quot;11&quot;
+        },
+        {
+          &quot;start&quot;: 20.31,
+          &quot;end&quot;: 20.83,
+          &quot;word&quot;: &quot;威&quot;
+        },
+        {
+          &quot;start&quot;: 20.83,
+          &quot;end&quot;: 21.19,
+          &quot;word&quot;: &quot;士&quot;
+        },
+        {
+          &quot;start&quot;: 21.19,
+          &quot;end&quot;: 22.05,
+          &quot;word&quot;: &quot;经&quot;
+        },
+        {
+          &quot;start&quot;: 22.05,
+          &quot;end&quot;: 22.35,
+          &quot;word&quot;: &quot;销&quot;
+        },
+        {
+          &quot;start&quot;: 22.35,
+          &quot;end&quot;: 22.89,
+          &quot;word&quot;: &quot;商&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 23.91,
+      &quot;end&quot;: 27.75,
+      &quot;text&quot;: &quot;好 今天有些请到了我们的鲜花博主&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 23.91,
+          &quot;end&quot;: 24.35,
+          &quot;word&quot;: &quot;好&quot;
+        },
+        {
+          &quot;start&quot;: 25.09,
+          &quot;end&quot;: 25.41,
+          &quot;word&quot;: &quot; 今天&quot;
+        },
+        {
+          &quot;start&quot;: 25.41,
+          &quot;end&quot;: 25.77,
+          &quot;word&quot;: &quot;有&quot;
+        },
+        {
+          &quot;start&quot;: 25.77,
+          &quot;end&quot;: 25.91,
+          &quot;word&quot;: &quot;些&quot;
+        },
+        {
+          &quot;start&quot;: 25.91,
+          &quot;end&quot;: 26.15,
+          &quot;word&quot;: &quot;请&quot;
+        },
+        {
+          &quot;start&quot;: 26.15,
+          &quot;end&quot;: 26.37,
+          &quot;word&quot;: &quot;到了&quot;
+        },
+        {
+          &quot;start&quot;: 26.37,
+          &quot;end&quot;: 26.67,
+          &quot;word&quot;: &quot;我们&quot;
+        },
+        {
+          &quot;start&quot;: 26.67,
+          &quot;end&quot;: 26.89,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 26.89,
+          &quot;end&quot;: 27.19,
+          &quot;word&quot;: &quot;鲜&quot;
+        },
+        {
+          &quot;start&quot;: 27.19,
+          &quot;end&quot;: 27.37,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 27.37,
+          &quot;end&quot;: 27.59,
+          &quot;word&quot;: &quot;博&quot;
+        },
+        {
+          &quot;start&quot;: 27.59,
+          &quot;end&quot;: 27.75,
+          &quot;word&quot;: &quot;主&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 27.75,
+      &quot;end&quot;: 31.61,
+      &quot;text&quot;: &quot;来为我们解答一些关于鲜花上的知识&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 27.75,
+          &quot;end&quot;: 28.01,
+          &quot;word&quot;: &quot;来&quot;
+        },
+        {
+          &quot;start&quot;: 28.01,
+          &quot;end&quot;: 28.19,
+          &quot;word&quot;: &quot;为&quot;
+        },
+        {
+          &quot;start&quot;: 28.19,
+          &quot;end&quot;: 28.51,
+          &quot;word&quot;: &quot;我们&quot;
+        },
+        {
+          &quot;start&quot;: 28.51,
+          &quot;end&quot;: 28.75,
+          &quot;word&quot;: &quot;解&quot;
+        },
+        {
+          &quot;start&quot;: 28.75,
+          &quot;end&quot;: 28.93,
+          &quot;word&quot;: &quot;答&quot;
+        },
+        {
+          &quot;start&quot;: 28.93,
+          &quot;end&quot;: 29.25,
+          &quot;word&quot;: &quot;一些&quot;
+        },
+        {
+          &quot;start&quot;: 29.25,
+          &quot;end&quot;: 30.43,
+          &quot;word&quot;: &quot;关&quot;
+        },
+        {
+          &quot;start&quot;: 30.43,
+          &quot;end&quot;: 30.57,
+          &quot;word&quot;: &quot;于&quot;
+        },
+        {
+          &quot;start&quot;: 30.57,
+          &quot;end&quot;: 30.75,
+          &quot;word&quot;: &quot;鲜&quot;
+        },
+        {
+          &quot;start&quot;: 30.75,
+          &quot;end&quot;: 30.91,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 30.91,
+          &quot;end&quot;: 31.07,
+          &quot;word&quot;: &quot;上&quot;
+        },
+        {
+          &quot;start&quot;: 31.07,
+          &quot;end&quot;: 31.25,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 31.25,
+          &quot;end&quot;: 31.47,
+          &quot;word&quot;: &quot;知&quot;
+        },
+        {
+          &quot;start&quot;: 31.47,
+          &quot;end&quot;: 31.61,
+          &quot;word&quot;: &quot;识&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 32.11,
+      &quot;end&quot;: 33.99,
+      &quot;text&quot;: &quot;各位都有什么想问的&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 32.11,
+          &quot;end&quot;: 32.33,
+          &quot;word&quot;: &quot;各位&quot;
+        },
+        {
+          &quot;start&quot;: 32.33,
+          &quot;end&quot;: 33.11,
+          &quot;word&quot;: &quot;都有&quot;
+        },
+        {
+          &quot;start&quot;: 33.11,
+          &quot;end&quot;: 33.39,
+          &quot;word&quot;: &quot;什么&quot;
+        },
+        {
+          &quot;start&quot;: 33.39,
+          &quot;end&quot;: 33.65,
+          &quot;word&quot;: &quot;想&quot;
+        },
+        {
+          &quot;start&quot;: 33.65,
+          &quot;end&quot;: 33.85,
+          &quot;word&quot;: &quot;问&quot;
+        },
+        {
+          &quot;start&quot;: 33.85,
+          &quot;end&quot;: 33.99,
+          &quot;word&quot;: &quot;的&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 33.99,
+      &quot;end&quot;: 35.43,
+      &quot;text&quot;: &quot;可以问我们的鲜花博主&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 33.99,
+          &quot;end&quot;: 34.19,
+          &quot;word&quot;: &quot;可以&quot;
+        },
+        {
+          &quot;start&quot;: 34.19,
+          &quot;end&quot;: 34.37,
+          &quot;word&quot;: &quot;问&quot;
+        },
+        {
+          &quot;start&quot;: 34.37,
+          &quot;end&quot;: 34.57,
+          &quot;word&quot;: &quot;我们&quot;
+        },
+        {
+          &quot;start&quot;: 34.57,
+          &quot;end&quot;: 34.71,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 34.71,
+          &quot;end&quot;: 34.93,
+          &quot;word&quot;: &quot;鲜&quot;
+        },
+        {
+          &quot;start&quot;: 34.93,
+          &quot;end&quot;: 35.05,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 35.05,
+          &quot;end&quot;: 35.21,
+          &quot;word&quot;: &quot;博&quot;
+        },
+        {
+          &quot;start&quot;: 35.21,
+          &quot;end&quot;: 35.43,
+          &quot;word&quot;: &quot;主&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 38.29,
+      &quot;end&quot;: 41.55,
+      &quot;text&quot;: &quot;鮮花有的是花线是不一样的&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 38.29,
+          &quot;end&quot;: 38.69,
+          &quot;word&quot;: &quot;鮮&quot;
+        },
+        {
+          &quot;start&quot;: 38.69,
+          &quot;end&quot;: 38.87,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 38.87,
+          &quot;end&quot;: 39.77,
+          &quot;word&quot;: &quot;有&quot;
+        },
+        {
+          &quot;start&quot;: 39.77,
+          &quot;end&quot;: 40.21,
+          &quot;word&quot;: &quot;的是&quot;
+        },
+        {
+          &quot;start&quot;: 40.21,
+          &quot;end&quot;: 40.63,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 40.63,
+          &quot;end&quot;: 40.75,
+          &quot;word&quot;: &quot;线&quot;
+        },
+        {
+          &quot;start&quot;: 40.75,
+          &quot;end&quot;: 40.87,
+          &quot;word&quot;: &quot;是&quot;
+        },
+        {
+          &quot;start&quot;: 40.87,
+          &quot;end&quot;: 41.01,
+          &quot;word&quot;: &quot;不&quot;
+        },
+        {
+          &quot;start&quot;: 41.01,
+          &quot;end&quot;: 41.13,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 41.13,
+          &quot;end&quot;: 41.31,
+          &quot;word&quot;: &quot;样&quot;
+        },
+        {
+          &quot;start&quot;: 41.31,
+          &quot;end&quot;: 41.55,
+          &quot;word&quot;: &quot;的&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 41.55,
+      &quot;end&quot;: 45.81,
+      &quot;text&quot;: &quot;有的花线比较长,就像康乃馨有的花线比较短&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 41.55,
+          &quot;end&quot;: 41.91,
+          &quot;word&quot;: &quot;有&quot;
+        },
+        {
+          &quot;start&quot;: 41.91,
+          &quot;end&quot;: 42.01,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 42.01,
+          &quot;end&quot;: 42.11,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 42.11,
+          &quot;end&quot;: 42.21,
+          &quot;word&quot;: &quot;线&quot;
+        },
+        {
+          &quot;start&quot;: 42.21,
+          &quot;end&quot;: 42.35,
+          &quot;word&quot;: &quot;比&quot;
+        },
+        {
+          &quot;start&quot;: 42.35,
+          &quot;end&quot;: 42.45,
+          &quot;word&quot;: &quot;较&quot;
+        },
+        {
+          &quot;start&quot;: 42.45,
+          &quot;end&quot;: 42.73,
+          &quot;word&quot;: &quot;长,&quot;
+        },
+        {
+          &quot;start&quot;: 42.99,
+          &quot;end&quot;: 43.15,
+          &quot;word&quot;: &quot;就&quot;
+        },
+        {
+          &quot;start&quot;: 43.15,
+          &quot;end&quot;: 43.35,
+          &quot;word&quot;: &quot;像&quot;
+        },
+        {
+          &quot;start&quot;: 43.35,
+          &quot;end&quot;: 43.57,
+          &quot;word&quot;: &quot;康&quot;
+        },
+        {
+          &quot;start&quot;: 43.57,
+          &quot;end&quot;: 43.63,
+          &quot;word&quot;: &quot;乃&quot;
+        },
+        {
+          &quot;start&quot;: 43.63,
+          &quot;end&quot;: 43.87,
+          &quot;word&quot;: &quot;馨&quot;
+        },
+        {
+          &quot;start&quot;: 43.87,
+          &quot;end&quot;: 44.35,
+          &quot;word&quot;: &quot;有&quot;
+        },
+        {
+          &quot;start&quot;: 44.35,
+          &quot;end&quot;: 44.45,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 44.45,
+          &quot;end&quot;: 44.59,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 44.59,
+          &quot;end&quot;: 44.73,
+          &quot;word&quot;: &quot;线&quot;
+        },
+        {
+          &quot;start&quot;: 44.73,
+          &quot;end&quot;: 45.05,
+          &quot;word&quot;: &quot;比&quot;
+        },
+        {
+          &quot;start&quot;: 45.05,
+          &quot;end&quot;: 45.51,
+          &quot;word&quot;: &quot;较&quot;
+        },
+        {
+          &quot;start&quot;: 45.51,
+          &quot;end&quot;: 45.81,
+          &quot;word&quot;: &quot;短&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 45.81,
+      &quot;end&quot;: 51.09,
+      &quot;text&quot;: &quot;像玫瑰有的花是干花可以做干花用的&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 45.81,
+          &quot;end&quot;: 46.13,
+          &quot;word&quot;: &quot;像&quot;
+        },
+        {
+          &quot;start&quot;: 46.13,
+          &quot;end&quot;: 46.87,
+          &quot;word&quot;: &quot;玫&quot;
+        },
+        {
+          &quot;start&quot;: 46.87,
+          &quot;end&quot;: 47.05,
+          &quot;word&quot;: &quot;瑰&quot;
+        },
+        {
+          &quot;start&quot;: 47.05,
+          &quot;end&quot;: 47.49,
+          &quot;word&quot;: &quot;有&quot;
+        },
+        {
+          &quot;start&quot;: 47.49,
+          &quot;end&quot;: 47.61,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 47.61,
+          &quot;end&quot;: 47.79,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 47.79,
+          &quot;end&quot;: 48.49,
+          &quot;word&quot;: &quot;是&quot;
+        },
+        {
+          &quot;start&quot;: 48.49,
+          &quot;end&quot;: 49.05,
+          &quot;word&quot;: &quot;干&quot;
+        },
+        {
+          &quot;start&quot;: 49.05,
+          &quot;end&quot;: 49.21,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 49.21,
+          &quot;end&quot;: 49.63,
+          &quot;word&quot;: &quot;可以&quot;
+        },
+        {
+          &quot;start&quot;: 49.63,
+          &quot;end&quot;: 50.05,
+          &quot;word&quot;: &quot;做&quot;
+        },
+        {
+          &quot;start&quot;: 50.05,
+          &quot;end&quot;: 50.61,
+          &quot;word&quot;: &quot;干&quot;
+        },
+        {
+          &quot;start&quot;: 50.61,
+          &quot;end&quot;: 50.75,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 50.75,
+          &quot;end&quot;: 50.91,
+          &quot;word&quot;: &quot;用&quot;
+        },
+        {
+          &quot;start&quot;: 50.91,
+          &quot;end&quot;: 51.09,
+          &quot;word&quot;: &quot;的&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 51.09,
+      &quot;end&quot;: 53.59,
+      &quot;text&quot;: &quot;比如像麦表菊,虽然干了&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 51.09,
+          &quot;end&quot;: 51.35,
+          &quot;word&quot;: &quot;比如&quot;
+        },
+        {
+          &quot;start&quot;: 51.35,
+          &quot;end&quot;: 51.63,
+          &quot;word&quot;: &quot;像&quot;
+        },
+        {
+          &quot;start&quot;: 51.63,
+          &quot;end&quot;: 52.11,
+          &quot;word&quot;: &quot;麦&quot;
+        },
+        {
+          &quot;start&quot;: 52.11,
+          &quot;end&quot;: 52.27,
+          &quot;word&quot;: &quot;表&quot;
+        },
+        {
+          &quot;start&quot;: 52.27,
+          &quot;end&quot;: 52.53,
+          &quot;word&quot;: &quot;菊,&quot;
+        },
+        {
+          &quot;start&quot;: 52.79,
+          &quot;end&quot;: 52.99,
+          &quot;word&quot;: &quot;虽&quot;
+        },
+        {
+          &quot;start&quot;: 52.99,
+          &quot;end&quot;: 53.15,
+          &quot;word&quot;: &quot;然&quot;
+        },
+        {
+          &quot;start&quot;: 53.15,
+          &quot;end&quot;: 53.35,
+          &quot;word&quot;: &quot;干&quot;
+        },
+        {
+          &quot;start&quot;: 53.35,
+          &quot;end&quot;: 53.59,
+          &quot;word&quot;: &quot;了&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 53.59,
+      &quot;end&quot;: 56.39,
+      &quot;text&quot;: &quot;依然是保持得很鲜艳的样子&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 53.59,
+          &quot;end&quot;: 53.77,
+          &quot;word&quot;: &quot;依&quot;
+        },
+        {
+          &quot;start&quot;: 53.77,
+          &quot;end&quot;: 53.93,
+          &quot;word&quot;: &quot;然&quot;
+        },
+        {
+          &quot;start&quot;: 53.93,
+          &quot;end&quot;: 54.11,
+          &quot;word&quot;: &quot;是&quot;
+        },
+        {
+          &quot;start&quot;: 54.11,
+          &quot;end&quot;: 54.31,
+          &quot;word&quot;: &quot;保&quot;
+        },
+        {
+          &quot;start&quot;: 54.31,
+          &quot;end&quot;: 54.51,
+          &quot;word&quot;: &quot;持&quot;
+        },
+        {
+          &quot;start&quot;: 54.51,
+          &quot;end&quot;: 54.77,
+          &quot;word&quot;: &quot;得&quot;
+        },
+        {
+          &quot;start&quot;: 54.77,
+          &quot;end&quot;: 55.21,
+          &quot;word&quot;: &quot;很&quot;
+        },
+        {
+          &quot;start&quot;: 55.21,
+          &quot;end&quot;: 55.75,
+          &quot;word&quot;: &quot;鲜&quot;
+        },
+        {
+          &quot;start&quot;: 55.75,
+          &quot;end&quot;: 55.89,
+          &quot;word&quot;: &quot;艳&quot;
+        },
+        {
+          &quot;start&quot;: 55.89,
+          &quot;end&quot;: 56.01,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 56.01,
+          &quot;end&quot;: 56.19,
+          &quot;word&quot;: &quot;样&quot;
+        },
+        {
+          &quot;start&quot;: 56.19,
+          &quot;end&quot;: 56.39,
+          &quot;word&quot;: &quot;子&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 56.39,
+      &quot;end&quot;: 58.71,
+      &quot;text&quot;: &quot;还是可以做干花用的&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 56.39,
+          &quot;end&quot;: 56.61,
+          &quot;word&quot;: &quot;还是&quot;
+        },
+        {
+          &quot;start&quot;: 56.61,
+          &quot;end&quot;: 56.89,
+          &quot;word&quot;: &quot;可以&quot;
+        },
+        {
+          &quot;start&quot;: 56.89,
+          &quot;end&quot;: 57.47,
+          &quot;word&quot;: &quot;做&quot;
+        },
+        {
+          &quot;start&quot;: 57.47,
+          &quot;end&quot;: 58.11,
+          &quot;word&quot;: &quot;干&quot;
+        },
+        {
+          &quot;start&quot;: 58.11,
+          &quot;end&quot;: 58.27,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 58.27,
+          &quot;end&quot;: 58.47,
+          &quot;word&quot;: &quot;用&quot;
+        },
+        {
+          &quot;start&quot;: 58.47,
+          &quot;end&quot;: 58.71,
+          &quot;word&quot;: &quot;的&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 59.95,
+      &quot;end&quot;: 62.17,
+      &quot;text&quot;: &quot;还有能做干花像乌王我&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 59.95,
+          &quot;end&quot;: 60.35,
+          &quot;word&quot;: &quot;还有&quot;
+        },
+        {
+          &quot;start&quot;: 60.35,
+          &quot;end&quot;: 60.75,
+          &quot;word&quot;: &quot;能&quot;
+        },
+        {
+          &quot;start&quot;: 60.75,
+          &quot;end&quot;: 60.97,
+          &quot;word&quot;: &quot;做&quot;
+        },
+        {
+          &quot;start&quot;: 60.97,
+          &quot;end&quot;: 61.13,
+          &quot;word&quot;: &quot;干&quot;
+        },
+        {
+          &quot;start&quot;: 61.13,
+          &quot;end&quot;: 61.33,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 61.33,
+          &quot;end&quot;: 61.55,
+          &quot;word&quot;: &quot;像&quot;
+        },
+        {
+          &quot;start&quot;: 61.55,
+          &quot;end&quot;: 61.75,
+          &quot;word&quot;: &quot;乌&quot;
+        },
+        {
+          &quot;start&quot;: 61.75,
+          &quot;end&quot;: 61.91,
+          &quot;word&quot;: &quot;王&quot;
+        },
+        {
+          &quot;start&quot;: 61.91,
+          &quot;end&quot;: 62.17,
+          &quot;word&quot;: &quot;我&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 63.03,
+      &quot;end&quot;: 65.77,
+      &quot;text&quot;: &quot;对这种满精心的都可以做干花&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 63.03,
+          &quot;end&quot;: 63.43,
+          &quot;word&quot;: &quot;对&quot;
+        },
+        {
+          &quot;start&quot;: 63.43,
+          &quot;end&quot;: 63.57,
+          &quot;word&quot;: &quot;这&quot;
+        },
+        {
+          &quot;start&quot;: 63.57,
+          &quot;end&quot;: 63.73,
+          &quot;word&quot;: &quot;种&quot;
+        },
+        {
+          &quot;start&quot;: 63.73,
+          &quot;end&quot;: 63.95,
+          &quot;word&quot;: &quot;满&quot;
+        },
+        {
+          &quot;start&quot;: 63.95,
+          &quot;end&quot;: 64.11,
+          &quot;word&quot;: &quot;精&quot;
+        },
+        {
+          &quot;start&quot;: 64.11,
+          &quot;end&quot;: 64.29,
+          &quot;word&quot;: &quot;心&quot;
+        },
+        {
+          &quot;start&quot;: 64.29,
+          &quot;end&quot;: 64.45,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 64.45,
+          &quot;end&quot;: 64.57,
+          &quot;word&quot;: &quot;都&quot;
+        },
+        {
+          &quot;start&quot;: 64.57,
+          &quot;end&quot;: 64.81,
+          &quot;word&quot;: &quot;可以&quot;
+        },
+        {
+          &quot;start&quot;: 64.81,
+          &quot;end&quot;: 65.07,
+          &quot;word&quot;: &quot;做&quot;
+        },
+        {
+          &quot;start&quot;: 65.07,
+          &quot;end&quot;: 65.57,
+          &quot;word&quot;: &quot;干&quot;
+        },
+        {
+          &quot;start&quot;: 65.57,
+          &quot;end&quot;: 65.77,
+          &quot;word&quot;: &quot;花&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 65.77,
+      &quot;end&quot;: 72.95,
+      &quot;text&quot;: &quot;或者说在家具里是用一些小小小心思做一些小装饰品&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 65.77,
+          &quot;end&quot;: 66.63,
+          &quot;word&quot;: &quot;或者&quot;
+        },
+        {
+          &quot;start&quot;: 66.63,
+          &quot;end&quot;: 66.83,
+          &quot;word&quot;: &quot;说&quot;
+        },
+        {
+          &quot;start&quot;: 66.83,
+          &quot;end&quot;: 67.19,
+          &quot;word&quot;: &quot;在&quot;
+        },
+        {
+          &quot;start&quot;: 67.19,
+          &quot;end&quot;: 67.61,
+          &quot;word&quot;: &quot;家&quot;
+        },
+        {
+          &quot;start&quot;: 67.61,
+          &quot;end&quot;: 67.83,
+          &quot;word&quot;: &quot;具&quot;
+        },
+        {
+          &quot;start&quot;: 67.83,
+          &quot;end&quot;: 68.01,
+          &quot;word&quot;: &quot;里&quot;
+        },
+        {
+          &quot;start&quot;: 68.01,
+          &quot;end&quot;: 68.59,
+          &quot;word&quot;: &quot;是&quot;
+        },
+        {
+          &quot;start&quot;: 68.59,
+          &quot;end&quot;: 68.93,
+          &quot;word&quot;: &quot;用&quot;
+        },
+        {
+          &quot;start&quot;: 68.93,
+          &quot;end&quot;: 69.25,
+          &quot;word&quot;: &quot;一些&quot;
+        },
+        {
+          &quot;start&quot;: 69.25,
+          &quot;end&quot;: 69.87,
+          &quot;word&quot;: &quot;小&quot;
+        },
+        {
+          &quot;start&quot;: 69.87,
+          &quot;end&quot;: 70.05,
+          &quot;word&quot;: &quot;小&quot;
+        },
+        {
+          &quot;start&quot;: 70.05,
+          &quot;end&quot;: 70.33,
+          &quot;word&quot;: &quot;小&quot;
+        },
+        {
+          &quot;start&quot;: 70.33,
+          &quot;end&quot;: 70.69,
+          &quot;word&quot;: &quot;心&quot;
+        },
+        {
+          &quot;start&quot;: 70.69,
+          &quot;end&quot;: 70.87,
+          &quot;word&quot;: &quot;思&quot;
+        },
+        {
+          &quot;start&quot;: 70.87,
+          &quot;end&quot;: 71.11,
+          &quot;word&quot;: &quot;做&quot;
+        },
+        {
+          &quot;start&quot;: 71.11,
+          &quot;end&quot;: 71.33,
+          &quot;word&quot;: &quot;一些&quot;
+        },
+        {
+          &quot;start&quot;: 71.33,
+          &quot;end&quot;: 72.13,
+          &quot;word&quot;: &quot;小&quot;
+        },
+        {
+          &quot;start&quot;: 72.13,
+          &quot;end&quot;: 72.55,
+          &quot;word&quot;: &quot;装&quot;
+        },
+        {
+          &quot;start&quot;: 72.55,
+          &quot;end&quot;: 72.69,
+          &quot;word&quot;: &quot;饰&quot;
+        },
+        {
+          &quot;start&quot;: 72.69,
+          &quot;end&quot;: 72.95,
+          &quot;word&quot;: &quot;品&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 72.95,
+      &quot;end&quot;: 74.99,
+      &quot;text&quot;: &quot;鲜艳的时候做配花&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 72.95,
+          &quot;end&quot;: 73.59,
+          &quot;word&quot;: &quot;鲜&quot;
+        },
+        {
+          &quot;start&quot;: 73.59,
+          &quot;end&quot;: 73.73,
+          &quot;word&quot;: &quot;艳&quot;
+        },
+        {
+          &quot;start&quot;: 73.73,
+          &quot;end&quot;: 74.05,
+          &quot;word&quot;: &quot;的时候&quot;
+        },
+        {
+          &quot;start&quot;: 74.05,
+          &quot;end&quot;: 74.33,
+          &quot;word&quot;: &quot;做&quot;
+        },
+        {
+          &quot;start&quot;: 74.33,
+          &quot;end&quot;: 74.75,
+          &quot;word&quot;: &quot;配&quot;
+        },
+        {
+          &quot;start&quot;: 74.75,
+          &quot;end&quot;: 74.99,
+          &quot;word&quot;: &quot;花&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 74.99,
+      &quot;end&quot;: 75.97,
+      &quot;text&quot;: &quot;等它干的时候&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 74.99,
+          &quot;end&quot;: 75.37,
+          &quot;word&quot;: &quot;等&quot;
+        },
+        {
+          &quot;start&quot;: 75.37,
+          &quot;end&quot;: 75.51,
+          &quot;word&quot;: &quot;它&quot;
+        },
+        {
+          &quot;start&quot;: 75.51,
+          &quot;end&quot;: 75.67,
+          &quot;word&quot;: &quot;干&quot;
+        },
+        {
+          &quot;start&quot;: 75.67,
+          &quot;end&quot;: 75.97,
+          &quot;word&quot;: &quot;的时候&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 75.97,
+      &quot;end&quot;: 78.55,
+      &quot;text&quot;: &quot;依然可以就像标本一样&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 75.97,
+          &quot;end&quot;: 76.61,
+          &quot;word&quot;: &quot;依&quot;
+        },
+        {
+          &quot;start&quot;: 76.61,
+          &quot;end&quot;: 76.75,
+          &quot;word&quot;: &quot;然&quot;
+        },
+        {
+          &quot;start&quot;: 76.75,
+          &quot;end&quot;: 77.01,
+          &quot;word&quot;: &quot;可以&quot;
+        },
+        {
+          &quot;start&quot;: 77.01,
+          &quot;end&quot;: 77.19,
+          &quot;word&quot;: &quot;就&quot;
+        },
+        {
+          &quot;start&quot;: 77.19,
+          &quot;end&quot;: 77.37,
+          &quot;word&quot;: &quot;像&quot;
+        },
+        {
+          &quot;start&quot;: 77.37,
+          &quot;end&quot;: 77.81,
+          &quot;word&quot;: &quot;标&quot;
+        },
+        {
+          &quot;start&quot;: 77.81,
+          &quot;end&quot;: 77.97,
+          &quot;word&quot;: &quot;本&quot;
+        },
+        {
+          &quot;start&quot;: 77.97,
+          &quot;end&quot;: 78.23,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 78.23,
+          &quot;end&quot;: 78.55,
+          &quot;word&quot;: &quot;样&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 78.55,
+      &quot;end&quot;: 83.31,
+      &quot;text&quot;: &quot;但是我看了一些小装饰品他们做的也很不错&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 78.55,
+          &quot;end&quot;: 79.21,
+          &quot;word&quot;: &quot;但是&quot;
+        },
+        {
+          &quot;start&quot;: 79.21,
+          &quot;end&quot;: 80.53,
+          &quot;word&quot;: &quot;我&quot;
+        },
+        {
+          &quot;start&quot;: 80.53,
+          &quot;end&quot;: 80.71,
+          &quot;word&quot;: &quot;看&quot;
+        },
+        {
+          &quot;start&quot;: 80.71,
+          &quot;end&quot;: 80.85,
+          &quot;word&quot;: &quot;了&quot;
+        },
+        {
+          &quot;start&quot;: 80.85,
+          &quot;end&quot;: 81.01,
+          &quot;word&quot;: &quot;一些&quot;
+        },
+        {
+          &quot;start&quot;: 81.01,
+          &quot;end&quot;: 81.25,
+          &quot;word&quot;: &quot;小&quot;
+        },
+        {
+          &quot;start&quot;: 81.25,
+          &quot;end&quot;: 81.43,
+          &quot;word&quot;: &quot;装&quot;
+        },
+        {
+          &quot;start&quot;: 81.43,
+          &quot;end&quot;: 81.59,
+          &quot;word&quot;: &quot;饰&quot;
+        },
+        {
+          &quot;start&quot;: 81.59,
+          &quot;end&quot;: 81.77,
+          &quot;word&quot;: &quot;品&quot;
+        },
+        {
+          &quot;start&quot;: 81.77,
+          &quot;end&quot;: 81.95,
+          &quot;word&quot;: &quot;他们&quot;
+        },
+        {
+          &quot;start&quot;: 81.95,
+          &quot;end&quot;: 82.17,
+          &quot;word&quot;: &quot;做&quot;
+        },
+        {
+          &quot;start&quot;: 82.17,
+          &quot;end&quot;: 82.31,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 82.31,
+          &quot;end&quot;: 82.65,
+          &quot;word&quot;: &quot;也&quot;
+        },
+        {
+          &quot;start&quot;: 82.65,
+          &quot;end&quot;: 82.95,
+          &quot;word&quot;: &quot;很&quot;
+        },
+        {
+          &quot;start&quot;: 82.95,
+          &quot;end&quot;: 83.13,
+          &quot;word&quot;: &quot;不&quot;
+        },
+        {
+          &quot;start&quot;: 83.13,
+          &quot;end&quot;: 83.31,
+          &quot;word&quot;: &quot;错&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 83.31,
+      &quot;end&quot;: 85.09,
+      &quot;text&quot;: &quot;根据大家的需要&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 83.31,
+          &quot;end&quot;: 84.25,
+          &quot;word&quot;: &quot;根&quot;
+        },
+        {
+          &quot;start&quot;: 84.25,
+          &quot;end&quot;: 84.37,
+          &quot;word&quot;: &quot;据&quot;
+        },
+        {
+          &quot;start&quot;: 84.37,
+          &quot;end&quot;: 84.59,
+          &quot;word&quot;: &quot;大家&quot;
+        },
+        {
+          &quot;start&quot;: 84.59,
+          &quot;end&quot;: 84.81,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 84.81,
+          &quot;end&quot;: 85.09,
+          &quot;word&quot;: &quot;需要&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 85.09,
+      &quot;end&quot;: 88.31,
+      &quot;text&quot;: &quot;如果有什么小资讯的话&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 85.09,
+          &quot;end&quot;: 85.61,
+          &quot;word&quot;: &quot;如果&quot;
+        },
+        {
+          &quot;start&quot;: 85.61,
+          &quot;end&quot;: 85.79,
+          &quot;word&quot;: &quot;有&quot;
+        },
+        {
+          &quot;start&quot;: 85.79,
+          &quot;end&quot;: 86.03,
+          &quot;word&quot;: &quot;什么&quot;
+        },
+        {
+          &quot;start&quot;: 86.03,
+          &quot;end&quot;: 87.73,
+          &quot;word&quot;: &quot;小&quot;
+        },
+        {
+          &quot;start&quot;: 87.73,
+          &quot;end&quot;: 87.91,
+          &quot;word&quot;: &quot;资&quot;
+        },
+        {
+          &quot;start&quot;: 87.91,
+          &quot;end&quot;: 88.09,
+          &quot;word&quot;: &quot;讯&quot;
+        },
+        {
+          &quot;start&quot;: 88.09,
+          &quot;end&quot;: 88.31,
+          &quot;word&quot;: &quot;的话&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 88.31,
+      &quot;end&quot;: 90.27,
+      &quot;text&quot;: &quot;今天我们可以一起学习探讨&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 88.31,
+          &quot;end&quot;: 88.77,
+          &quot;word&quot;: &quot;今天&quot;
+        },
+        {
+          &quot;start&quot;: 88.77,
+          &quot;end&quot;: 89.01,
+          &quot;word&quot;: &quot;我们&quot;
+        },
+        {
+          &quot;start&quot;: 89.01,
+          &quot;end&quot;: 89.25,
+          &quot;word&quot;: &quot;可以&quot;
+        },
+        {
+          &quot;start&quot;: 89.25,
+          &quot;end&quot;: 89.53,
+          &quot;word&quot;: &quot;一起&quot;
+        },
+        {
+          &quot;start&quot;: 89.53,
+          &quot;end&quot;: 89.85,
+          &quot;word&quot;: &quot;学&quot;
+        },
+        {
+          &quot;start&quot;: 89.85,
+          &quot;end&quot;: 89.99,
+          &quot;word&quot;: &quot;习&quot;
+        },
+        {
+          &quot;start&quot;: 89.99,
+          &quot;end&quot;: 90.15,
+          &quot;word&quot;: &quot;探&quot;
+        },
+        {
+          &quot;start&quot;: 90.15,
+          &quot;end&quot;: 90.27,
+          &quot;word&quot;: &quot;讨&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 90.27,
+      &quot;end&quot;: 92.15,
+      &quot;text&quot;: &quot;好 我再有一个问题&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 90.27,
+          &quot;end&quot;: 91.11,
+          &quot;word&quot;: &quot;好&quot;
+        },
+        {
+          &quot;start&quot;: 91.11,
+          &quot;end&quot;: 91.29,
+          &quot;word&quot;: &quot; 我&quot;
+        },
+        {
+          &quot;start&quot;: 91.29,
+          &quot;end&quot;: 91.45,
+          &quot;word&quot;: &quot;再&quot;
+        },
+        {
+          &quot;start&quot;: 91.45,
+          &quot;end&quot;: 91.63,
+          &quot;word&quot;: &quot;有&quot;
+        },
+        {
+          &quot;start&quot;: 91.63,
+          &quot;end&quot;: 91.83,
+          &quot;word&quot;: &quot;一个&quot;
+        },
+        {
+          &quot;start&quot;: 91.83,
+          &quot;end&quot;: 92.15,
+          &quot;word&quot;: &quot;问题&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 92.73,
+      &quot;end&quot;: 98.35,
+      &quot;text&quot;: &quot;我们旗下这种卖鲜花的直播&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 92.73,
+          &quot;end&quot;: 93.29,
+          &quot;word&quot;: &quot;我们&quot;
+        },
+        {
+          &quot;start&quot;: 93.29,
+          &quot;end&quot;: 93.63,
+          &quot;word&quot;: &quot;旗&quot;
+        },
+        {
+          &quot;start&quot;: 93.63,
+          &quot;end&quot;: 93.83,
+          &quot;word&quot;: &quot;下&quot;
+        },
+        {
+          &quot;start&quot;: 93.83,
+          &quot;end&quot;: 94.05,
+          &quot;word&quot;: &quot;这&quot;
+        },
+        {
+          &quot;start&quot;: 94.05,
+          &quot;end&quot;: 94.37,
+          &quot;word&quot;: &quot;种&quot;
+        },
+        {
+          &quot;start&quot;: 94.37,
+          &quot;end&quot;: 95.09,
+          &quot;word&quot;: &quot;卖&quot;
+        },
+        {
+          &quot;start&quot;: 95.09,
+          &quot;end&quot;: 95.79,
+          &quot;word&quot;: &quot;鲜&quot;
+        },
+        {
+          &quot;start&quot;: 95.79,
+          &quot;end&quot;: 96.07,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 96.07,
+          &quot;end&quot;: 96.33,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 96.33,
+          &quot;end&quot;: 97.15,
+          &quot;word&quot;: &quot;直&quot;
+        },
+        {
+          &quot;start&quot;: 97.15,
+          &quot;end&quot;: 98.35,
+          &quot;word&quot;: &quot;播&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 98.35,
+      &quot;end&quot;: 100.47,
+      &quot;text&quot;: &quot;博主也是比较多的&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 98.35,
+          &quot;end&quot;: 98.97,
+          &quot;word&quot;: &quot;博&quot;
+        },
+        {
+          &quot;start&quot;: 98.97,
+          &quot;end&quot;: 99.17,
+          &quot;word&quot;: &quot;主&quot;
+        },
+        {
+          &quot;start&quot;: 99.17,
+          &quot;end&quot;: 99.43,
+          &quot;word&quot;: &quot;也是&quot;
+        },
+        {
+          &quot;start&quot;: 99.43,
+          &quot;end&quot;: 99.71,
+          &quot;word&quot;: &quot;比&quot;
+        },
+        {
+          &quot;start&quot;: 99.71,
+          &quot;end&quot;: 99.85,
+          &quot;word&quot;: &quot;较&quot;
+        },
+        {
+          &quot;start&quot;: 99.85,
+          &quot;end&quot;: 100.11,
+          &quot;word&quot;: &quot;多&quot;
+        },
+        {
+          &quot;start&quot;: 100.11,
+          &quot;end&quot;: 100.47,
+          &quot;word&quot;: &quot;的&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 100.47,
+      &quot;end&quot;: 102.67,
+      &quot;text&quot;: &quot;但是我看他们呢&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 100.47,
+          &quot;end&quot;: 101.43,
+          &quot;word&quot;: &quot;但是&quot;
+        },
+        {
+          &quot;start&quot;: 101.43,
+          &quot;end&quot;: 101.65,
+          &quot;word&quot;: &quot;我&quot;
+        },
+        {
+          &quot;start&quot;: 101.65,
+          &quot;end&quot;: 101.89,
+          &quot;word&quot;: &quot;看&quot;
+        },
+        {
+          &quot;start&quot;: 101.89,
+          &quot;end&quot;: 102.29,
+          &quot;word&quot;: &quot;他们&quot;
+        },
+        {
+          &quot;start&quot;: 102.29,
+          &quot;end&quot;: 102.67,
+          &quot;word&quot;: &quot;呢&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 102.67,
+      &quot;end&quot;: 110.45,
+      &quot;text&quot;: &quot;这些卖的鲜花像玫瑞拉 康乃兴这些东西&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 102.67,
+          &quot;end&quot;: 103.79,
+          &quot;word&quot;: &quot;这&quot;
+        },
+        {
+          &quot;start&quot;: 103.79,
+          &quot;end&quot;: 104.23,
+          &quot;word&quot;: &quot;些&quot;
+        },
+        {
+          &quot;start&quot;: 104.23,
+          &quot;end&quot;: 104.85,
+          &quot;word&quot;: &quot;卖&quot;
+        },
+        {
+          &quot;start&quot;: 104.85,
+          &quot;end&quot;: 105.01,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 105.01,
+          &quot;end&quot;: 105.27,
+          &quot;word&quot;: &quot;鲜&quot;
+        },
+        {
+          &quot;start&quot;: 105.27,
+          &quot;end&quot;: 105.59,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 105.59,
+          &quot;end&quot;: 105.97,
+          &quot;word&quot;: &quot;像&quot;
+        },
+        {
+          &quot;start&quot;: 105.97,
+          &quot;end&quot;: 106.23,
+          &quot;word&quot;: &quot;玫&quot;
+        },
+        {
+          &quot;start&quot;: 106.23,
+          &quot;end&quot;: 106.41,
+          &quot;word&quot;: &quot;瑞&quot;
+        },
+        {
+          &quot;start&quot;: 106.41,
+          &quot;end&quot;: 107.51,
+          &quot;word&quot;: &quot;拉&quot;
+        },
+        {
+          &quot;start&quot;: 108.15,
+          &quot;end&quot;: 108.73,
+          &quot;word&quot;: &quot; 康&quot;
+        },
+        {
+          &quot;start&quot;: 108.73,
+          &quot;end&quot;: 108.91,
+          &quot;word&quot;: &quot;乃&quot;
+        },
+        {
+          &quot;start&quot;: 108.91,
+          &quot;end&quot;: 109.19,
+          &quot;word&quot;: &quot;兴&quot;
+        },
+        {
+          &quot;start&quot;: 109.19,
+          &quot;end&quot;: 109.67,
+          &quot;word&quot;: &quot;这&quot;
+        },
+        {
+          &quot;start&quot;: 109.67,
+          &quot;end&quot;: 109.93,
+          &quot;word&quot;: &quot;些&quot;
+        },
+        {
+          &quot;start&quot;: 109.93,
+          &quot;end&quot;: 110.13,
+          &quot;word&quot;: &quot;东&quot;
+        },
+        {
+          &quot;start&quot;: 110.13,
+          &quot;end&quot;: 110.45,
+          &quot;word&quot;: &quot;西&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 110.45,
+      &quot;end&quot;: 114.35,
+      &quot;text&quot;: &quot;我觉得他们就是比较通&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 110.45,
+          &quot;end&quot;: 110.87,
+          &quot;word&quot;: &quot;我觉得&quot;
+        },
+        {
+          &quot;start&quot;: 110.87,
+          &quot;end&quot;: 111.31,
+          &quot;word&quot;: &quot;他们&quot;
+        },
+        {
+          &quot;start&quot;: 111.31,
+          &quot;end&quot;: 112.25,
+          &quot;word&quot;: &quot;就是&quot;
+        },
+        {
+          &quot;start&quot;: 112.25,
+          &quot;end&quot;: 113.63,
+          &quot;word&quot;: &quot;比&quot;
+        },
+        {
+          &quot;start&quot;: 113.63,
+          &quot;end&quot;: 113.79,
+          &quot;word&quot;: &quot;较&quot;
+        },
+        {
+          &quot;start&quot;: 113.79,
+          &quot;end&quot;: 114.35,
+          &quot;word&quot;: &quot;通&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 114.35,
+      &quot;end&quot;: 118.17,
+      &quot;text&quot;: &quot;我想说就是有什么花就是比较好养&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 114.35,
+          &quot;end&quot;: 115.43,
+          &quot;word&quot;: &quot;我想&quot;
+        },
+        {
+          &quot;start&quot;: 115.43,
+          &quot;end&quot;: 115.85,
+          &quot;word&quot;: &quot;说&quot;
+        },
+        {
+          &quot;start&quot;: 115.85,
+          &quot;end&quot;: 116.15,
+          &quot;word&quot;: &quot;就是&quot;
+        },
+        {
+          &quot;start&quot;: 116.15,
+          &quot;end&quot;: 116.39,
+          &quot;word&quot;: &quot;有&quot;
+        },
+        {
+          &quot;start&quot;: 116.39,
+          &quot;end&quot;: 116.65,
+          &quot;word&quot;: &quot;什么&quot;
+        },
+        {
+          &quot;start&quot;: 116.65,
+          &quot;end&quot;: 116.95,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 116.95,
+          &quot;end&quot;: 117.19,
+          &quot;word&quot;: &quot;就是&quot;
+        },
+        {
+          &quot;start&quot;: 117.19,
+          &quot;end&quot;: 117.45,
+          &quot;word&quot;: &quot;比&quot;
+        },
+        {
+          &quot;start&quot;: 117.45,
+          &quot;end&quot;: 117.63,
+          &quot;word&quot;: &quot;较&quot;
+        },
+        {
+          &quot;start&quot;: 117.63,
+          &quot;end&quot;: 117.89,
+          &quot;word&quot;: &quot;好&quot;
+        },
+        {
+          &quot;start&quot;: 117.89,
+          &quot;end&quot;: 118.17,
+          &quot;word&quot;: &quot;养&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 118.17,
+      &quot;end&quot;: 120.01,
+      &quot;text&quot;: &quot;又比较好卖的吗&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 118.17,
+          &quot;end&quot;: 118.85,
+          &quot;word&quot;: &quot;又&quot;
+        },
+        {
+          &quot;start&quot;: 118.85,
+          &quot;end&quot;: 119.05,
+          &quot;word&quot;: &quot;比&quot;
+        },
+        {
+          &quot;start&quot;: 119.05,
+          &quot;end&quot;: 119.17,
+          &quot;word&quot;: &quot;较&quot;
+        },
+        {
+          &quot;start&quot;: 119.17,
+          &quot;end&quot;: 119.41,
+          &quot;word&quot;: &quot;好&quot;
+        },
+        {
+          &quot;start&quot;: 119.41,
+          &quot;end&quot;: 119.63,
+          &quot;word&quot;: &quot;卖&quot;
+        },
+        {
+          &quot;start&quot;: 119.63,
+          &quot;end&quot;: 119.79,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 119.79,
+          &quot;end&quot;: 120.01,
+          &quot;word&quot;: &quot;吗&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 121.07,
+      &quot;end&quot;: 131.75,
+      &quot;text&quot;: &quot;其实你刚才说到这五连五花,特买新玫瑰花其实都是很常见,也很深受大众喜欢的,也比较好养,也好慢&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 121.07,
+          &quot;end&quot;: 121.51,
+          &quot;word&quot;: &quot;其实&quot;
+        },
+        {
+          &quot;start&quot;: 121.51,
+          &quot;end&quot;: 121.95,
+          &quot;word&quot;: &quot;你&quot;
+        },
+        {
+          &quot;start&quot;: 121.95,
+          &quot;end&quot;: 122.09,
+          &quot;word&quot;: &quot;刚&quot;
+        },
+        {
+          &quot;start&quot;: 122.09,
+          &quot;end&quot;: 122.25,
+          &quot;word&quot;: &quot;才&quot;
+        },
+        {
+          &quot;start&quot;: 122.25,
+          &quot;end&quot;: 122.43,
+          &quot;word&quot;: &quot;说&quot;
+        },
+        {
+          &quot;start&quot;: 122.43,
+          &quot;end&quot;: 122.61,
+          &quot;word&quot;: &quot;到&quot;
+        },
+        {
+          &quot;start&quot;: 122.61,
+          &quot;end&quot;: 122.83,
+          &quot;word&quot;: &quot;这&quot;
+        },
+        {
+          &quot;start&quot;: 122.83,
+          &quot;end&quot;: 123.05,
+          &quot;word&quot;: &quot;五&quot;
+        },
+        {
+          &quot;start&quot;: 123.05,
+          &quot;end&quot;: 123.13,
+          &quot;word&quot;: &quot;连&quot;
+        },
+        {
+          &quot;start&quot;: 123.13,
+          &quot;end&quot;: 123.31,
+          &quot;word&quot;: &quot;五&quot;
+        },
+        {
+          &quot;start&quot;: 123.31,
+          &quot;end&quot;: 123.57,
+          &quot;word&quot;: &quot;花,&quot;
+        },
+        {
+          &quot;start&quot;: 123.67,
+          &quot;end&quot;: 123.77,
+          &quot;word&quot;: &quot;特&quot;
+        },
+        {
+          &quot;start&quot;: 123.77,
+          &quot;end&quot;: 123.91,
+          &quot;word&quot;: &quot;买&quot;
+        },
+        {
+          &quot;start&quot;: 123.91,
+          &quot;end&quot;: 124.23,
+          &quot;word&quot;: &quot;新&quot;
+        },
+        {
+          &quot;start&quot;: 124.23,
+          &quot;end&quot;: 125.11,
+          &quot;word&quot;: &quot;玫&quot;
+        },
+        {
+          &quot;start&quot;: 125.11,
+          &quot;end&quot;: 125.21,
+          &quot;word&quot;: &quot;瑰&quot;
+        },
+        {
+          &quot;start&quot;: 125.21,
+          &quot;end&quot;: 125.37,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 125.37,
+          &quot;end&quot;: 125.65,
+          &quot;word&quot;: &quot;其实&quot;
+        },
+        {
+          &quot;start&quot;: 125.65,
+          &quot;end&quot;: 126.03,
+          &quot;word&quot;: &quot;都是&quot;
+        },
+        {
+          &quot;start&quot;: 126.03,
+          &quot;end&quot;: 126.39,
+          &quot;word&quot;: &quot;很&quot;
+        },
+        {
+          &quot;start&quot;: 126.39,
+          &quot;end&quot;: 126.61,
+          &quot;word&quot;: &quot;常&quot;
+        },
+        {
+          &quot;start&quot;: 126.61,
+          &quot;end&quot;: 126.93,
+          &quot;word&quot;: &quot;见,&quot;
+        },
+        {
+          &quot;start&quot;: 127.25,
+          &quot;end&quot;: 127.29,
+          &quot;word&quot;: &quot;也&quot;
+        },
+        {
+          &quot;start&quot;: 127.29,
+          &quot;end&quot;: 127.79,
+          &quot;word&quot;: &quot;很&quot;
+        },
+        {
+          &quot;start&quot;: 127.79,
+          &quot;end&quot;: 128.11,
+          &quot;word&quot;: &quot;深&quot;
+        },
+        {
+          &quot;start&quot;: 128.11,
+          &quot;end&quot;: 128.33,
+          &quot;word&quot;: &quot;受&quot;
+        },
+        {
+          &quot;start&quot;: 128.33,
+          &quot;end&quot;: 128.65,
+          &quot;word&quot;: &quot;大&quot;
+        },
+        {
+          &quot;start&quot;: 128.65,
+          &quot;end&quot;: 128.75,
+          &quot;word&quot;: &quot;众&quot;
+        },
+        {
+          &quot;start&quot;: 128.75,
+          &quot;end&quot;: 129.03,
+          &quot;word&quot;: &quot;喜欢&quot;
+        },
+        {
+          &quot;start&quot;: 129.03,
+          &quot;end&quot;: 129.43,
+          &quot;word&quot;: &quot;的,&quot;
+        },
+        {
+          &quot;start&quot;: 129.67,
+          &quot;end&quot;: 129.85,
+          &quot;word&quot;: &quot;也&quot;
+        },
+        {
+          &quot;start&quot;: 129.85,
+          &quot;end&quot;: 130.01,
+          &quot;word&quot;: &quot;比&quot;
+        },
+        {
+          &quot;start&quot;: 130.01,
+          &quot;end&quot;: 130.13,
+          &quot;word&quot;: &quot;较&quot;
+        },
+        {
+          &quot;start&quot;: 130.13,
+          &quot;end&quot;: 130.41,
+          &quot;word&quot;: &quot;好&quot;
+        },
+        {
+          &quot;start&quot;: 130.41,
+          &quot;end&quot;: 131.05,
+          &quot;word&quot;: &quot;养,&quot;
+        },
+        {
+          &quot;start&quot;: 131.15,
+          &quot;end&quot;: 131.21,
+          &quot;word&quot;: &quot;也&quot;
+        },
+        {
+          &quot;start&quot;: 131.21,
+          &quot;end&quot;: 131.53,
+          &quot;word&quot;: &quot;好&quot;
+        },
+        {
+          &quot;start&quot;: 131.53,
+          &quot;end&quot;: 131.75,
+          &quot;word&quot;: &quot;慢&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 132.21,
+      &quot;end&quot;: 139.93,
+      &quot;text&quot;: &quot;玫瑰花虽然还有刺,但是它的香味富裕,而且玫瑰一直象征着爱情&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 132.21,
+          &quot;end&quot;: 132.65,
+          &quot;word&quot;: &quot;玫&quot;
+        },
+        {
+          &quot;start&quot;: 132.65,
+          &quot;end&quot;: 132.73,
+          &quot;word&quot;: &quot;瑰&quot;
+        },
+        {
+          &quot;start&quot;: 132.73,
+          &quot;end&quot;: 132.95,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 132.95,
+          &quot;end&quot;: 133.57,
+          &quot;word&quot;: &quot;虽&quot;
+        },
+        {
+          &quot;start&quot;: 133.57,
+          &quot;end&quot;: 133.71,
+          &quot;word&quot;: &quot;然&quot;
+        },
+        {
+          &quot;start&quot;: 133.71,
+          &quot;end&quot;: 133.95,
+          &quot;word&quot;: &quot;还有&quot;
+        },
+        {
+          &quot;start&quot;: 133.95,
+          &quot;end&quot;: 134.21,
+          &quot;word&quot;: &quot;刺,&quot;
+        },
+        {
+          &quot;start&quot;: 134.41,
+          &quot;end&quot;: 134.71,
+          &quot;word&quot;: &quot;但是&quot;
+        },
+        {
+          &quot;start&quot;: 134.71,
+          &quot;end&quot;: 135.65,
+          &quot;word&quot;: &quot;它的&quot;
+        },
+        {
+          &quot;start&quot;: 135.65,
+          &quot;end&quot;: 136.25,
+          &quot;word&quot;: &quot;香&quot;
+        },
+        {
+          &quot;start&quot;: 136.25,
+          &quot;end&quot;: 136.71,
+          &quot;word&quot;: &quot;味&quot;
+        },
+        {
+          &quot;start&quot;: 136.71,
+          &quot;end&quot;: 136.99,
+          &quot;word&quot;: &quot;富&quot;
+        },
+        {
+          &quot;start&quot;: 136.99,
+          &quot;end&quot;: 137.21,
+          &quot;word&quot;: &quot;裕,&quot;
+        },
+        {
+          &quot;start&quot;: 137.53,
+          &quot;end&quot;: 137.83,
+          &quot;word&quot;: &quot;而且&quot;
+        },
+        {
+          &quot;start&quot;: 137.83,
+          &quot;end&quot;: 138.81,
+          &quot;word&quot;: &quot;玫&quot;
+        },
+        {
+          &quot;start&quot;: 138.81,
+          &quot;end&quot;: 138.91,
+          &quot;word&quot;: &quot;瑰&quot;
+        },
+        {
+          &quot;start&quot;: 138.91,
+          &quot;end&quot;: 139.11,
+          &quot;word&quot;: &quot;一直&quot;
+        },
+        {
+          &quot;start&quot;: 139.11,
+          &quot;end&quot;: 139.29,
+          &quot;word&quot;: &quot;象&quot;
+        },
+        {
+          &quot;start&quot;: 139.29,
+          &quot;end&quot;: 139.41,
+          &quot;word&quot;: &quot;征&quot;
+        },
+        {
+          &quot;start&quot;: 139.41,
+          &quot;end&quot;: 139.51,
+          &quot;word&quot;: &quot;着&quot;
+        },
+        {
+          &quot;start&quot;: 139.51,
+          &quot;end&quot;: 139.67,
+          &quot;word&quot;: &quot;爱&quot;
+        },
+        {
+          &quot;start&quot;: 139.67,
+          &quot;end&quot;: 139.93,
+          &quot;word&quot;: &quot;情&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 139.93,
+      &quot;end&quot;: 144.13,
+      &quot;text&quot;: &quot;不丹丹是送给亲人爱人的&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 139.93,
+          &quot;end&quot;: 140.69,
+          &quot;word&quot;: &quot;不&quot;
+        },
+        {
+          &quot;start&quot;: 140.69,
+          &quot;end&quot;: 140.85,
+          &quot;word&quot;: &quot;丹&quot;
+        },
+        {
+          &quot;start&quot;: 140.85,
+          &quot;end&quot;: 140.97,
+          &quot;word&quot;: &quot;丹&quot;
+        },
+        {
+          &quot;start&quot;: 140.97,
+          &quot;end&quot;: 142.31,
+          &quot;word&quot;: &quot;是&quot;
+        },
+        {
+          &quot;start&quot;: 142.31,
+          &quot;end&quot;: 142.85,
+          &quot;word&quot;: &quot;送&quot;
+        },
+        {
+          &quot;start&quot;: 142.85,
+          &quot;end&quot;: 143.03,
+          &quot;word&quot;: &quot;给&quot;
+        },
+        {
+          &quot;start&quot;: 143.03,
+          &quot;end&quot;: 143.35,
+          &quot;word&quot;: &quot;亲&quot;
+        },
+        {
+          &quot;start&quot;: 143.35,
+          &quot;end&quot;: 143.53,
+          &quot;word&quot;: &quot;人&quot;
+        },
+        {
+          &quot;start&quot;: 143.53,
+          &quot;end&quot;: 143.73,
+          &quot;word&quot;: &quot;爱&quot;
+        },
+        {
+          &quot;start&quot;: 143.73,
+          &quot;end&quot;: 143.97,
+          &quot;word&quot;: &quot;人&quot;
+        },
+        {
+          &quot;start&quot;: 143.97,
+          &quot;end&quot;: 144.13,
+          &quot;word&quot;: &quot;的&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 145.39,
+      &quot;end&quot;: 148.01,
+      &quot;text&quot;: &quot;也可以在很多的地方用到&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 145.39,
+          &quot;end&quot;: 145.91,
+          &quot;word&quot;: &quot;也可以&quot;
+        },
+        {
+          &quot;start&quot;: 145.91,
+          &quot;end&quot;: 146.43,
+          &quot;word&quot;: &quot;在&quot;
+        },
+        {
+          &quot;start&quot;: 146.43,
+          &quot;end&quot;: 146.79,
+          &quot;word&quot;: &quot;很多&quot;
+        },
+        {
+          &quot;start&quot;: 146.79,
+          &quot;end&quot;: 147.01,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 147.01,
+          &quot;end&quot;: 147.33,
+          &quot;word&quot;: &quot;地方&quot;
+        },
+        {
+          &quot;start&quot;: 147.33,
+          &quot;end&quot;: 147.55,
+          &quot;word&quot;: &quot;用&quot;
+        },
+        {
+          &quot;start&quot;: 147.55,
+          &quot;end&quot;: 148.01,
+          &quot;word&quot;: &quot;到&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 148.01,
+      &quot;end&quot;: 150.85,
+      &quot;text&quot;: &quot;我们可以在做直播的时候&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 148.01,
+          &quot;end&quot;: 148.89,
+          &quot;word&quot;: &quot;我们&quot;
+        },
+        {
+          &quot;start&quot;: 148.89,
+          &quot;end&quot;: 149.21,
+          &quot;word&quot;: &quot;可以&quot;
+        },
+        {
+          &quot;start&quot;: 149.21,
+          &quot;end&quot;: 149.63,
+          &quot;word&quot;: &quot;在&quot;
+        },
+        {
+          &quot;start&quot;: 149.63,
+          &quot;end&quot;: 150.13,
+          &quot;word&quot;: &quot;做&quot;
+        },
+        {
+          &quot;start&quot;: 150.13,
+          &quot;end&quot;: 150.33,
+          &quot;word&quot;: &quot;直&quot;
+        },
+        {
+          &quot;start&quot;: 150.33,
+          &quot;end&quot;: 150.49,
+          &quot;word&quot;: &quot;播&quot;
+        },
+        {
+          &quot;start&quot;: 150.49,
+          &quot;end&quot;: 150.85,
+          &quot;word&quot;: &quot;的时候&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 151.59,
+      &quot;end&quot;: 155.07,
+      &quot;text&quot;: &quot;不丹丹只是展示这个花&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 151.59,
+          &quot;end&quot;: 152.11,
+          &quot;word&quot;: &quot;不&quot;
+        },
+        {
+          &quot;start&quot;: 152.11,
+          &quot;end&quot;: 152.27,
+          &quot;word&quot;: &quot;丹&quot;
+        },
+        {
+          &quot;start&quot;: 152.27,
+          &quot;end&quot;: 152.53,
+          &quot;word&quot;: &quot;丹&quot;
+        },
+        {
+          &quot;start&quot;: 152.53,
+          &quot;end&quot;: 153.67,
+          &quot;word&quot;: &quot;只是&quot;
+        },
+        {
+          &quot;start&quot;: 153.67,
+          &quot;end&quot;: 154.19,
+          &quot;word&quot;: &quot;展&quot;
+        },
+        {
+          &quot;start&quot;: 154.19,
+          &quot;end&quot;: 154.49,
+          &quot;word&quot;: &quot;示&quot;
+        },
+        {
+          &quot;start&quot;: 154.49,
+          &quot;end&quot;: 154.87,
+          &quot;word&quot;: &quot;这个&quot;
+        },
+        {
+          &quot;start&quot;: 154.87,
+          &quot;end&quot;: 155.07,
+          &quot;word&quot;: &quot;花&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 155.07,
+      &quot;end&quot;: 157.41,
+      &quot;text&quot;: &quot;我们也可以把这个花语告诉大家&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 155.07,
+          &quot;end&quot;: 155.29,
+          &quot;word&quot;: &quot;我们&quot;
+        },
+        {
+          &quot;start&quot;: 155.29,
+          &quot;end&quot;: 155.63,
+          &quot;word&quot;: &quot;也可以&quot;
+        },
+        {
+          &quot;start&quot;: 155.63,
+          &quot;end&quot;: 156.01,
+          &quot;word&quot;: &quot;把&quot;
+        },
+        {
+          &quot;start&quot;: 156.01,
+          &quot;end&quot;: 156.21,
+          &quot;word&quot;: &quot;这个&quot;
+        },
+        {
+          &quot;start&quot;: 156.21,
+          &quot;end&quot;: 156.55,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 156.55,
+          &quot;end&quot;: 156.75,
+          &quot;word&quot;: &quot;语&quot;
+        },
+        {
+          &quot;start&quot;: 156.75,
+          &quot;end&quot;: 157.03,
+          &quot;word&quot;: &quot;告诉&quot;
+        },
+        {
+          &quot;start&quot;: 157.03,
+          &quot;end&quot;: 157.41,
+          &quot;word&quot;: &quot;大家&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 157.41,
+      &quot;end&quot;: 160.01,
+      &quot;text&quot;: &quot;比如说一只代表着一生一世&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 157.41,
+          &quot;end&quot;: 157.73,
+          &quot;word&quot;: &quot;比如&quot;
+        },
+        {
+          &quot;start&quot;: 157.73,
+          &quot;end&quot;: 157.89,
+          &quot;word&quot;: &quot;说&quot;
+        },
+        {
+          &quot;start&quot;: 157.89,
+          &quot;end&quot;: 158.07,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 158.07,
+          &quot;end&quot;: 158.27,
+          &quot;word&quot;: &quot;只&quot;
+        },
+        {
+          &quot;start&quot;: 158.27,
+          &quot;end&quot;: 158.73,
+          &quot;word&quot;: &quot;代&quot;
+        },
+        {
+          &quot;start&quot;: 158.73,
+          &quot;end&quot;: 158.91,
+          &quot;word&quot;: &quot;表&quot;
+        },
+        {
+          &quot;start&quot;: 158.91,
+          &quot;end&quot;: 159.05,
+          &quot;word&quot;: &quot;着&quot;
+        },
+        {
+          &quot;start&quot;: 159.05,
+          &quot;end&quot;: 159.21,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 159.21,
+          &quot;end&quot;: 159.51,
+          &quot;word&quot;: &quot;生&quot;
+        },
+        {
+          &quot;start&quot;: 159.51,
+          &quot;end&quot;: 159.79,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 159.79,
+          &quot;end&quot;: 160.01,
+          &quot;word&quot;: &quot;世&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 160.01,
+      &quot;end&quot;: 162.19,
+      &quot;text&quot;: &quot;两只代表成双成罪&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 160.01,
+          &quot;end&quot;: 160.51,
+          &quot;word&quot;: &quot;两&quot;
+        },
+        {
+          &quot;start&quot;: 160.51,
+          &quot;end&quot;: 160.77,
+          &quot;word&quot;: &quot;只&quot;
+        },
+        {
+          &quot;start&quot;: 160.77,
+          &quot;end&quot;: 161.07,
+          &quot;word&quot;: &quot;代&quot;
+        },
+        {
+          &quot;start&quot;: 161.07,
+          &quot;end&quot;: 161.25,
+          &quot;word&quot;: &quot;表&quot;
+        },
+        {
+          &quot;start&quot;: 161.25,
+          &quot;end&quot;: 161.49,
+          &quot;word&quot;: &quot;成&quot;
+        },
+        {
+          &quot;start&quot;: 161.49,
+          &quot;end&quot;: 161.69,
+          &quot;word&quot;: &quot;双&quot;
+        },
+        {
+          &quot;start&quot;: 161.69,
+          &quot;end&quot;: 161.93,
+          &quot;word&quot;: &quot;成&quot;
+        },
+        {
+          &quot;start&quot;: 161.93,
+          &quot;end&quot;: 162.19,
+          &quot;word&quot;: &quot;罪&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 162.19,
+      &quot;end&quot;: 164.97,
+      &quot;text&quot;: &quot;三只花是代表什么&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 162.19,
+          &quot;end&quot;: 163.17,
+          &quot;word&quot;: &quot;三&quot;
+        },
+        {
+          &quot;start&quot;: 163.17,
+          &quot;end&quot;: 163.57,
+          &quot;word&quot;: &quot;只&quot;
+        },
+        {
+          &quot;start&quot;: 163.57,
+          &quot;end&quot;: 164.21,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 164.21,
+          &quot;end&quot;: 164.39,
+          &quot;word&quot;: &quot;是&quot;
+        },
+        {
+          &quot;start&quot;: 164.39,
+          &quot;end&quot;: 164.55,
+          &quot;word&quot;: &quot;代&quot;
+        },
+        {
+          &quot;start&quot;: 164.55,
+          &quot;end&quot;: 164.77,
+          &quot;word&quot;: &quot;表&quot;
+        },
+        {
+          &quot;start&quot;: 164.77,
+          &quot;end&quot;: 164.97,
+          &quot;word&quot;: &quot;什么&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 164.97,
+      &quot;end&quot;: 167.01,
+      &quot;text&quot;: &quot;包括十九只 二十五只&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 164.97,
+          &quot;end&quot;: 165.43,
+          &quot;word&quot;: &quot;包括&quot;
+        },
+        {
+          &quot;start&quot;: 165.43,
+          &quot;end&quot;: 165.75,
+          &quot;word&quot;: &quot;十&quot;
+        },
+        {
+          &quot;start&quot;: 165.75,
+          &quot;end&quot;: 165.91,
+          &quot;word&quot;: &quot;九&quot;
+        },
+        {
+          &quot;start&quot;: 165.91,
+          &quot;end&quot;: 166.11,
+          &quot;word&quot;: &quot;只&quot;
+        },
+        {
+          &quot;start&quot;: 166.23,
+          &quot;end&quot;: 166.33,
+          &quot;word&quot;: &quot; 二&quot;
+        },
+        {
+          &quot;start&quot;: 166.33,
+          &quot;end&quot;: 166.45,
+          &quot;word&quot;: &quot;十&quot;
+        },
+        {
+          &quot;start&quot;: 166.45,
+          &quot;end&quot;: 166.57,
+          &quot;word&quot;: &quot;五&quot;
+        },
+        {
+          &quot;start&quot;: 166.57,
+          &quot;end&quot;: 167.01,
+          &quot;word&quot;: &quot;只&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 167.01,
+      &quot;end&quot;: 170.13,
+      &quot;text&quot;: &quot;19枝花是爱你到最高点&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 167.01,
+          &quot;end&quot;: 167.87,
+          &quot;word&quot;: &quot;19&quot;
+        },
+        {
+          &quot;start&quot;: 167.87,
+          &quot;end&quot;: 168.03,
+          &quot;word&quot;: &quot;枝&quot;
+        },
+        {
+          &quot;start&quot;: 168.03,
+          &quot;end&quot;: 168.23,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 168.23,
+          &quot;end&quot;: 168.63,
+          &quot;word&quot;: &quot;是&quot;
+        },
+        {
+          &quot;start&quot;: 168.63,
+          &quot;end&quot;: 169.05,
+          &quot;word&quot;: &quot;爱&quot;
+        },
+        {
+          &quot;start&quot;: 169.05,
+          &quot;end&quot;: 169.21,
+          &quot;word&quot;: &quot;你&quot;
+        },
+        {
+          &quot;start&quot;: 169.21,
+          &quot;end&quot;: 169.39,
+          &quot;word&quot;: &quot;到&quot;
+        },
+        {
+          &quot;start&quot;: 169.39,
+          &quot;end&quot;: 169.65,
+          &quot;word&quot;: &quot;最&quot;
+        },
+        {
+          &quot;start&quot;: 169.65,
+          &quot;end&quot;: 169.85,
+          &quot;word&quot;: &quot;高&quot;
+        },
+        {
+          &quot;start&quot;: 169.85,
+          &quot;end&quot;: 170.13,
+          &quot;word&quot;: &quot;点&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 170.13,
+      &quot;end&quot;: 171.67,
+      &quot;text&quot;: &quot;其实在卖的时候&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 170.13,
+          &quot;end&quot;: 171.01,
+          &quot;word&quot;: &quot;其实&quot;
+        },
+        {
+          &quot;start&quot;: 171.01,
+          &quot;end&quot;: 171.17,
+          &quot;word&quot;: &quot;在&quot;
+        },
+        {
+          &quot;start&quot;: 171.17,
+          &quot;end&quot;: 171.37,
+          &quot;word&quot;: &quot;卖&quot;
+        },
+        {
+          &quot;start&quot;: 171.37,
+          &quot;end&quot;: 171.67,
+          &quot;word&quot;: &quot;的时候&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 171.67,
+      &quot;end&quot;: 173.07,
+      &quot;text&quot;: &quot;如果是一枝&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 171.67,
+          &quot;end&quot;: 172.33,
+          &quot;word&quot;: &quot;如果&quot;
+        },
+        {
+          &quot;start&quot;: 172.33,
+          &quot;end&quot;: 172.61,
+          &quot;word&quot;: &quot;是&quot;
+        },
+        {
+          &quot;start&quot;: 172.61,
+          &quot;end&quot;: 172.87,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 172.87,
+          &quot;end&quot;: 173.07,
+          &quot;word&quot;: &quot;枝&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 173.07,
+      &quot;end&quot;: 175.41,
+      &quot;text&quot;: &quot;虽然是说它的预议很好&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 173.07,
+          &quot;end&quot;: 173.73,
+          &quot;word&quot;: &quot;虽&quot;
+        },
+        {
+          &quot;start&quot;: 173.73,
+          &quot;end&quot;: 173.89,
+          &quot;word&quot;: &quot;然&quot;
+        },
+        {
+          &quot;start&quot;: 173.89,
+          &quot;end&quot;: 174.07,
+          &quot;word&quot;: &quot;是&quot;
+        },
+        {
+          &quot;start&quot;: 174.07,
+          &quot;end&quot;: 174.35,
+          &quot;word&quot;: &quot;说&quot;
+        },
+        {
+          &quot;start&quot;: 174.35,
+          &quot;end&quot;: 174.77,
+          &quot;word&quot;: &quot;它的&quot;
+        },
+        {
+          &quot;start&quot;: 174.77,
+          &quot;end&quot;: 174.95,
+          &quot;word&quot;: &quot;预&quot;
+        },
+        {
+          &quot;start&quot;: 174.95,
+          &quot;end&quot;: 175.03,
+          &quot;word&quot;: &quot;议&quot;
+        },
+        {
+          &quot;start&quot;: 175.03,
+          &quot;end&quot;: 175.41,
+          &quot;word&quot;: &quot;很好&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 175.41,
+      &quot;end&quot;: 176.85,
+      &quot;text&quot;: &quot;是一心一意&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 175.41,
+          &quot;end&quot;: 175.61,
+          &quot;word&quot;: &quot;是&quot;
+        },
+        {
+          &quot;start&quot;: 175.61,
+          &quot;end&quot;: 176.29,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 176.29,
+          &quot;end&quot;: 176.49,
+          &quot;word&quot;: &quot;心&quot;
+        },
+        {
+          &quot;start&quot;: 176.49,
+          &quot;end&quot;: 176.71,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 176.71,
+          &quot;end&quot;: 176.85,
+          &quot;word&quot;: &quot;意&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 176.85,
+      &quot;end&quot;: 177.21,
+      &quot;text&quot;: &quot;对吧&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 176.85,
+          &quot;end&quot;: 177.01,
+          &quot;word&quot;: &quot;对&quot;
+        },
+        {
+          &quot;start&quot;: 177.01,
+          &quot;end&quot;: 177.21,
+          &quot;word&quot;: &quot;吧&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 177.21,
+      &quot;end&quot;: 178.29,
+      &quot;text&quot;: &quot;或者说一生一世&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 177.21,
+          &quot;end&quot;: 177.39,
+          &quot;word&quot;: &quot;或者&quot;
+        },
+        {
+          &quot;start&quot;: 177.39,
+          &quot;end&quot;: 177.59,
+          &quot;word&quot;: &quot;说&quot;
+        },
+        {
+          &quot;start&quot;: 177.59,
+          &quot;end&quot;: 177.77,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 177.77,
+          &quot;end&quot;: 177.95,
+          &quot;word&quot;: &quot;生&quot;
+        },
+        {
+          &quot;start&quot;: 177.95,
+          &quot;end&quot;: 178.11,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 178.11,
+          &quot;end&quot;: 178.29,
+          &quot;word&quot;: &quot;世&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 178.29,
+      &quot;end&quot;: 180.09,
+      &quot;text&quot;: &quot;但是如果十一枝&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 178.29,
+          &quot;end&quot;: 178.77,
+          &quot;word&quot;: &quot;但是&quot;
+        },
+        {
+          &quot;start&quot;: 178.77,
+          &quot;end&quot;: 179.27,
+          &quot;word&quot;: &quot;如果&quot;
+        },
+        {
+          &quot;start&quot;: 179.27,
+          &quot;end&quot;: 179.67,
+          &quot;word&quot;: &quot;十&quot;
+        },
+        {
+          &quot;start&quot;: 179.67,
+          &quot;end&quot;: 179.87,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 179.87,
+          &quot;end&quot;: 180.09,
+          &quot;word&quot;: &quot;枝&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 180.09,
+      &quot;end&quot;: 181.21,
+      &quot;text&quot;: &quot;对不对&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 180.09,
+          &quot;end&quot;: 180.67,
+          &quot;word&quot;: &quot;对&quot;
+        },
+        {
+          &quot;start&quot;: 180.67,
+          &quot;end&quot;: 181.21,
+          &quot;word&quot;: &quot;不对&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 181.21,
+      &quot;end&quot;: 183.17,
+      &quot;text&quot;: &quot;19枝是爱你到最高点&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 181.21,
+          &quot;end&quot;: 181.69,
+          &quot;word&quot;: &quot;19&quot;
+        },
+        {
+          &quot;start&quot;: 181.69,
+          &quot;end&quot;: 181.85,
+          &quot;word&quot;: &quot;枝&quot;
+        },
+        {
+          &quot;start&quot;: 181.85,
+          &quot;end&quot;: 181.99,
+          &quot;word&quot;: &quot;是&quot;
+        },
+        {
+          &quot;start&quot;: 181.99,
+          &quot;end&quot;: 182.19,
+          &quot;word&quot;: &quot;爱&quot;
+        },
+        {
+          &quot;start&quot;: 182.19,
+          &quot;end&quot;: 182.33,
+          &quot;word&quot;: &quot;你&quot;
+        },
+        {
+          &quot;start&quot;: 182.33,
+          &quot;end&quot;: 182.49,
+          &quot;word&quot;: &quot;到&quot;
+        },
+        {
+          &quot;start&quot;: 182.49,
+          &quot;end&quot;: 182.67,
+          &quot;word&quot;: &quot;最&quot;
+        },
+        {
+          &quot;start&quot;: 182.67,
+          &quot;end&quot;: 182.81,
+          &quot;word&quot;: &quot;高&quot;
+        },
+        {
+          &quot;start&quot;: 182.81,
+          &quot;end&quot;: 183.17,
+          &quot;word&quot;: &quot;点&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 183.17,
+      &quot;end&quot;: 185.23,
+      &quot;text&quot;: &quot;如果是条件&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 183.17,
+          &quot;end&quot;: 183.61,
+          &quot;word&quot;: &quot;如果&quot;
+        },
+        {
+          &quot;start&quot;: 183.61,
+          &quot;end&quot;: 183.93,
+          &quot;word&quot;: &quot;是&quot;
+        },
+        {
+          &quot;start&quot;: 183.93,
+          &quot;end&quot;: 185.05,
+          &quot;word&quot;: &quot;条&quot;
+        },
+        {
+          &quot;start&quot;: 185.05,
+          &quot;end&quot;: 185.23,
+          &quot;word&quot;: &quot;件&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 185.23,
+      &quot;end&quot;: 185.97,
+      &quot;text&quot;: &quot;经营条件&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 185.23,
+          &quot;end&quot;: 185.59,
+          &quot;word&quot;: &quot;经&quot;
+        },
+        {
+          &quot;start&quot;: 185.59,
+          &quot;end&quot;: 185.67,
+          &quot;word&quot;: &quot;营&quot;
+        },
+        {
+          &quot;start&quot;: 185.67,
+          &quot;end&quot;: 185.81,
+          &quot;word&quot;: &quot;条&quot;
+        },
+        {
+          &quot;start&quot;: 185.81,
+          &quot;end&quot;: 185.97,
+          &quot;word&quot;: &quot;件&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 185.97,
+      &quot;end&quot;: 187.59,
+      &quot;text&quot;: &quot;稍微允许一点的话&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 185.97,
+          &quot;end&quot;: 186.41,
+          &quot;word&quot;: &quot;稍&quot;
+        },
+        {
+          &quot;start&quot;: 186.41,
+          &quot;end&quot;: 186.61,
+          &quot;word&quot;: &quot;微&quot;
+        },
+        {
+          &quot;start&quot;: 186.61,
+          &quot;end&quot;: 186.87,
+          &quot;word&quot;: &quot;允&quot;
+        },
+        {
+          &quot;start&quot;: 186.87,
+          &quot;end&quot;: 187.03,
+          &quot;word&quot;: &quot;许&quot;
+        },
+        {
+          &quot;start&quot;: 187.03,
+          &quot;end&quot;: 187.25,
+          &quot;word&quot;: &quot;一点&quot;
+        },
+        {
+          &quot;start&quot;: 187.25,
+          &quot;end&quot;: 187.59,
+          &quot;word&quot;: &quot;的话&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 187.59,
+      &quot;end&quot;: 189.93,
+      &quot;text&quot;: &quot;它可能会买19枝&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 187.59,
+          &quot;end&quot;: 187.91,
+          &quot;word&quot;: &quot;它&quot;
+        },
+        {
+          &quot;start&quot;: 187.91,
+          &quot;end&quot;: 188.13,
+          &quot;word&quot;: &quot;可能&quot;
+        },
+        {
+          &quot;start&quot;: 188.13,
+          &quot;end&quot;: 188.37,
+          &quot;word&quot;: &quot;会&quot;
+        },
+        {
+          &quot;start&quot;: 188.37,
+          &quot;end&quot;: 188.87,
+          &quot;word&quot;: &quot;买&quot;
+        },
+        {
+          &quot;start&quot;: 188.87,
+          &quot;end&quot;: 189.37,
+          &quot;word&quot;: &quot;19&quot;
+        },
+        {
+          &quot;start&quot;: 189.37,
+          &quot;end&quot;: 189.93,
+          &quot;word&quot;: &quot;枝&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 189.93,
+      &quot;end&quot;: 191.79,
+      &quot;text&quot;: &quot;或者根据女朋友的年龄&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 189.93,
+          &quot;end&quot;: 190.21,
+          &quot;word&quot;: &quot;或者&quot;
+        },
+        {
+          &quot;start&quot;: 190.21,
+          &quot;end&quot;: 190.45,
+          &quot;word&quot;: &quot;根&quot;
+        },
+        {
+          &quot;start&quot;: 190.45,
+          &quot;end&quot;: 190.61,
+          &quot;word&quot;: &quot;据&quot;
+        },
+        {
+          &quot;start&quot;: 190.61,
+          &quot;end&quot;: 190.83,
+          &quot;word&quot;: &quot;女&quot;
+        },
+        {
+          &quot;start&quot;: 190.83,
+          &quot;end&quot;: 191.05,
+          &quot;word&quot;: &quot;朋友&quot;
+        },
+        {
+          &quot;start&quot;: 191.05,
+          &quot;end&quot;: 191.23,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 191.23,
+          &quot;end&quot;: 191.49,
+          &quot;word&quot;: &quot;年&quot;
+        },
+        {
+          &quot;start&quot;: 191.49,
+          &quot;end&quot;: 191.79,
+          &quot;word&quot;: &quot;龄&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 191.79,
+      &quot;end&quot;: 193.17,
+      &quot;text&quot;: &quot;或者给你妻子的&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 191.79,
+          &quot;end&quot;: 192.19,
+          &quot;word&quot;: &quot;或者&quot;
+        },
+        {
+          &quot;start&quot;: 192.19,
+          &quot;end&quot;: 192.43,
+          &quot;word&quot;: &quot;给&quot;
+        },
+        {
+          &quot;start&quot;: 192.43,
+          &quot;end&quot;: 192.57,
+          &quot;word&quot;: &quot;你&quot;
+        },
+        {
+          &quot;start&quot;: 192.57,
+          &quot;end&quot;: 192.77,
+          &quot;word&quot;: &quot;妻&quot;
+        },
+        {
+          &quot;start&quot;: 192.77,
+          &quot;end&quot;: 192.97,
+          &quot;word&quot;: &quot;子&quot;
+        },
+        {
+          &quot;start&quot;: 192.97,
+          &quot;end&quot;: 193.17,
+          &quot;word&quot;: &quot;的&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 193.17,
+      &quot;end&quot;: 194.97,
+      &quot;text&quot;: &quot;他们结婚那个中年&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 193.17,
+          &quot;end&quot;: 193.53,
+          &quot;word&quot;: &quot;他们&quot;
+        },
+        {
+          &quot;start&quot;: 193.53,
+          &quot;end&quot;: 193.93,
+          &quot;word&quot;: &quot;结&quot;
+        },
+        {
+          &quot;start&quot;: 193.93,
+          &quot;end&quot;: 194.09,
+          &quot;word&quot;: &quot;婚&quot;
+        },
+        {
+          &quot;start&quot;: 194.09,
+          &quot;end&quot;: 194.31,
+          &quot;word&quot;: &quot;那个&quot;
+        },
+        {
+          &quot;start&quot;: 194.31,
+          &quot;end&quot;: 194.67,
+          &quot;word&quot;: &quot;中&quot;
+        },
+        {
+          &quot;start&quot;: 194.67,
+          &quot;end&quot;: 194.97,
+          &quot;word&quot;: &quot;年&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 196.97,
+      &quot;end&quot;: 200.21,
+      &quot;text&quot;: &quot;如果说可以卖出去一大树&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 196.97,
+          &quot;end&quot;: 197.45,
+          &quot;word&quot;: &quot;如果&quot;
+        },
+        {
+          &quot;start&quot;: 197.45,
+          &quot;end&quot;: 197.77,
+          &quot;word&quot;: &quot;说&quot;
+        },
+        {
+          &quot;start&quot;: 197.77,
+          &quot;end&quot;: 198.23,
+          &quot;word&quot;: &quot;可以&quot;
+        },
+        {
+          &quot;start&quot;: 198.23,
+          &quot;end&quot;: 199.25,
+          &quot;word&quot;: &quot;卖&quot;
+        },
+        {
+          &quot;start&quot;: 199.25,
+          &quot;end&quot;: 199.47,
+          &quot;word&quot;: &quot;出去&quot;
+        },
+        {
+          &quot;start&quot;: 199.47,
+          &quot;end&quot;: 199.79,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 199.79,
+          &quot;end&quot;: 199.97,
+          &quot;word&quot;: &quot;大&quot;
+        },
+        {
+          &quot;start&quot;: 199.97,
+          &quot;end&quot;: 200.21,
+          &quot;word&quot;: &quot;树&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 200.21,
+      &quot;end&quot;: 201.75,
+      &quot;text&quot;: &quot;为什么只卖一只呢&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 200.21,
+          &quot;end&quot;: 200.59,
+          &quot;word&quot;: &quot;为什么&quot;
+        },
+        {
+          &quot;start&quot;: 200.59,
+          &quot;end&quot;: 200.97,
+          &quot;word&quot;: &quot;只&quot;
+        },
+        {
+          &quot;start&quot;: 200.97,
+          &quot;end&quot;: 201.11,
+          &quot;word&quot;: &quot;卖&quot;
+        },
+        {
+          &quot;start&quot;: 201.11,
+          &quot;end&quot;: 201.35,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 201.35,
+          &quot;end&quot;: 201.53,
+          &quot;word&quot;: &quot;只&quot;
+        },
+        {
+          &quot;start&quot;: 201.53,
+          &quot;end&quot;: 201.75,
+          &quot;word&quot;: &quot;呢&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 201.75,
+      &quot;end&quot;: 205.35,
+      &quot;text&quot;: &quot;让他把那个花语告诉购花人&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 201.75,
+          &quot;end&quot;: 202.63,
+          &quot;word&quot;: &quot;让&quot;
+        },
+        {
+          &quot;start&quot;: 202.63,
+          &quot;end&quot;: 202.79,
+          &quot;word&quot;: &quot;他&quot;
+        },
+        {
+          &quot;start&quot;: 202.79,
+          &quot;end&quot;: 202.97,
+          &quot;word&quot;: &quot;把&quot;
+        },
+        {
+          &quot;start&quot;: 202.97,
+          &quot;end&quot;: 203.13,
+          &quot;word&quot;: &quot;那个&quot;
+        },
+        {
+          &quot;start&quot;: 203.13,
+          &quot;end&quot;: 203.41,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 203.41,
+          &quot;end&quot;: 203.57,
+          &quot;word&quot;: &quot;语&quot;
+        },
+        {
+          &quot;start&quot;: 203.57,
+          &quot;end&quot;: 204.01,
+          &quot;word&quot;: &quot;告诉&quot;
+        },
+        {
+          &quot;start&quot;: 204.01,
+          &quot;end&quot;: 204.91,
+          &quot;word&quot;: &quot;购&quot;
+        },
+        {
+          &quot;start&quot;: 204.91,
+          &quot;end&quot;: 205.11,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 205.11,
+          &quot;end&quot;: 205.35,
+          &quot;word&quot;: &quot;人&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 205.35,
+      &quot;end&quot;: 206.55,
+      &quot;text&quot;: &quot;想买花的人&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 205.35,
+          &quot;end&quot;: 205.87,
+          &quot;word&quot;: &quot;想&quot;
+        },
+        {
+          &quot;start&quot;: 205.87,
+          &quot;end&quot;: 206.05,
+          &quot;word&quot;: &quot;买&quot;
+        },
+        {
+          &quot;start&quot;: 206.05,
+          &quot;end&quot;: 206.23,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 206.23,
+          &quot;end&quot;: 206.55,
+          &quot;word&quot;: &quot;的人&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 208.33,
+      &quot;end&quot;: 210.09,
+      &quot;text&quot;: &quot;就是促进消费吧&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 208.33,
+          &quot;end&quot;: 208.81,
+          &quot;word&quot;: &quot;就是&quot;
+        },
+        {
+          &quot;start&quot;: 208.81,
+          &quot;end&quot;: 209.29,
+          &quot;word&quot;: &quot;促&quot;
+        },
+        {
+          &quot;start&quot;: 209.29,
+          &quot;end&quot;: 209.47,
+          &quot;word&quot;: &quot;进&quot;
+        },
+        {
+          &quot;start&quot;: 209.47,
+          &quot;end&quot;: 209.65,
+          &quot;word&quot;: &quot;消&quot;
+        },
+        {
+          &quot;start&quot;: 209.65,
+          &quot;end&quot;: 209.79,
+          &quot;word&quot;: &quot;费&quot;
+        },
+        {
+          &quot;start&quot;: 209.79,
+          &quot;end&quot;: 210.09,
+          &quot;word&quot;: &quot;吧&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 210.09,
+      &quot;end&quot;: 212.51,
+      &quot;text&quot;: &quot;让想买花的人多买花&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 210.09,
+          &quot;end&quot;: 210.69,
+          &quot;word&quot;: &quot;让&quot;
+        },
+        {
+          &quot;start&quot;: 210.69,
+          &quot;end&quot;: 211.03,
+          &quot;word&quot;: &quot;想&quot;
+        },
+        {
+          &quot;start&quot;: 211.03,
+          &quot;end&quot;: 211.25,
+          &quot;word&quot;: &quot;买&quot;
+        },
+        {
+          &quot;start&quot;: 211.25,
+          &quot;end&quot;: 211.45,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 211.45,
+          &quot;end&quot;: 211.71,
+          &quot;word&quot;: &quot;的人&quot;
+        },
+        {
+          &quot;start&quot;: 211.71,
+          &quot;end&quot;: 212.05,
+          &quot;word&quot;: &quot;多&quot;
+        },
+        {
+          &quot;start&quot;: 212.05,
+          &quot;end&quot;: 212.25,
+          &quot;word&quot;: &quot;买&quot;
+        },
+        {
+          &quot;start&quot;: 212.25,
+          &quot;end&quot;: 212.51,
+          &quot;word&quot;: &quot;花&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 212.51,
+      &quot;end&quot;: 215.23,
+      &quot;text&quot;: &quot;让不想买花的人买一只花&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 212.51,
+          &quot;end&quot;: 212.87,
+          &quot;word&quot;: &quot;让&quot;
+        },
+        {
+          &quot;start&quot;: 212.87,
+          &quot;end&quot;: 213.09,
+          &quot;word&quot;: &quot;不&quot;
+        },
+        {
+          &quot;start&quot;: 213.09,
+          &quot;end&quot;: 213.29,
+          &quot;word&quot;: &quot;想&quot;
+        },
+        {
+          &quot;start&quot;: 213.29,
+          &quot;end&quot;: 213.51,
+          &quot;word&quot;: &quot;买&quot;
+        },
+        {
+          &quot;start&quot;: 213.51,
+          &quot;end&quot;: 213.73,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 213.73,
+          &quot;end&quot;: 214.07,
+          &quot;word&quot;: &quot;的人&quot;
+        },
+        {
+          &quot;start&quot;: 214.07,
+          &quot;end&quot;: 214.65,
+          &quot;word&quot;: &quot;买&quot;
+        },
+        {
+          &quot;start&quot;: 214.65,
+          &quot;end&quot;: 214.87,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 214.87,
+          &quot;end&quot;: 214.97,
+          &quot;word&quot;: &quot;只&quot;
+        },
+        {
+          &quot;start&quot;: 214.97,
+          &quot;end&quot;: 215.23,
+          &quot;word&quot;: &quot;花&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 215.23,
+      &quot;end&quot;: 217.29,
+      &quot;text&quot;: &quot;你要路过告诉他们&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 215.23,
+          &quot;end&quot;: 215.61,
+          &quot;word&quot;: &quot;你要&quot;
+        },
+        {
+          &quot;start&quot;: 215.61,
+          &quot;end&quot;: 215.81,
+          &quot;word&quot;: &quot;路&quot;
+        },
+        {
+          &quot;start&quot;: 215.81,
+          &quot;end&quot;: 216.35,
+          &quot;word&quot;: &quot;过&quot;
+        },
+        {
+          &quot;start&quot;: 216.35,
+          &quot;end&quot;: 217.03,
+          &quot;word&quot;: &quot;告诉&quot;
+        },
+        {
+          &quot;start&quot;: 217.03,
+          &quot;end&quot;: 217.29,
+          &quot;word&quot;: &quot;他们&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 217.29,
+      &quot;end&quot;: 222.49,
+      &quot;text&quot;: &quot;有花的家屋子跟没有花的屋子不一样&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 217.29,
+          &quot;end&quot;: 217.67,
+          &quot;word&quot;: &quot;有&quot;
+        },
+        {
+          &quot;start&quot;: 217.67,
+          &quot;end&quot;: 219.01,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 219.01,
+          &quot;end&quot;: 219.21,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 219.21,
+          &quot;end&quot;: 219.65,
+          &quot;word&quot;: &quot;家&quot;
+        },
+        {
+          &quot;start&quot;: 219.65,
+          &quot;end&quot;: 220.47,
+          &quot;word&quot;: &quot;屋&quot;
+        },
+        {
+          &quot;start&quot;: 220.47,
+          &quot;end&quot;: 220.83,
+          &quot;word&quot;: &quot;子&quot;
+        },
+        {
+          &quot;start&quot;: 220.83,
+          &quot;end&quot;: 221.03,
+          &quot;word&quot;: &quot;跟&quot;
+        },
+        {
+          &quot;start&quot;: 221.03,
+          &quot;end&quot;: 221.25,
+          &quot;word&quot;: &quot;没有&quot;
+        },
+        {
+          &quot;start&quot;: 221.25,
+          &quot;end&quot;: 221.51,
+          &quot;word&quot;: &quot;花&quot;
+        },
+        {
+          &quot;start&quot;: 221.51,
+          &quot;end&quot;: 221.61,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 221.61,
+          &quot;end&quot;: 221.73,
+          &quot;word&quot;: &quot;屋&quot;
+        },
+        {
+          &quot;start&quot;: 221.73,
+          &quot;end&quot;: 221.89,
+          &quot;word&quot;: &quot;子&quot;
+        },
+        {
+          &quot;start&quot;: 221.89,
+          &quot;end&quot;: 222.15,
+          &quot;word&quot;: &quot;不&quot;
+        },
+        {
+          &quot;start&quot;: 222.15,
+          &quot;end&quot;: 222.35,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 222.35,
+          &quot;end&quot;: 222.49,
+          &quot;word&quot;: &quot;样&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 222.49,
+      &quot;end&quot;: 224.05,
+      &quot;text&quot;: &quot;我们一进家之后&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 222.49,
+          &quot;end&quot;: 223.05,
+          &quot;word&quot;: &quot;我们&quot;
+        },
+        {
+          &quot;start&quot;: 223.05,
+          &quot;end&quot;: 223.27,
+          &quot;word&quot;: &quot;一&quot;
+        },
+        {
+          &quot;start&quot;: 223.27,
+          &quot;end&quot;: 223.43,
+          &quot;word&quot;: &quot;进&quot;
+        },
+        {
+          &quot;start&quot;: 223.43,
+          &quot;end&quot;: 223.67,
+          &quot;word&quot;: &quot;家&quot;
+        },
+        {
+          &quot;start&quot;: 223.67,
+          &quot;end&quot;: 223.83,
+          &quot;word&quot;: &quot;之&quot;
+        },
+        {
+          &quot;start&quot;: 223.83,
+          &quot;end&quot;: 224.05,
+          &quot;word&quot;: &quot;后&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 224.05,
+      &quot;end&quot;: 225.53,
+      &quot;text&quot;: &quot;有百合的香味&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 224.05,
+          &quot;end&quot;: 224.49,
+          &quot;word&quot;: &quot;有&quot;
+        },
+        {
+          &quot;start&quot;: 224.49,
+          &quot;end&quot;: 224.67,
+          &quot;word&quot;: &quot;百&quot;
+        },
+        {
+          &quot;start&quot;: 224.67,
+          &quot;end&quot;: 224.89,
+          &quot;word&quot;: &quot;合&quot;
+        },
+        {
+          &quot;start&quot;: 224.89,
+          &quot;end&quot;: 225.01,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 225.01,
+          &quot;end&quot;: 225.17,
+          &quot;word&quot;: &quot;香&quot;
+        },
+        {
+          &quot;start&quot;: 225.17,
+          &quot;end&quot;: 225.53,
+          &quot;word&quot;: &quot;味&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 225.53,
+      &quot;end&quot;: 227.05,
+      &quot;text&quot;: &quot;有玫瑰的美麗&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 225.53,
+          &quot;end&quot;: 225.93,
+          &quot;word&quot;: &quot;有&quot;
+        },
+        {
+          &quot;start&quot;: 225.93,
+          &quot;end&quot;: 226.33,
+          &quot;word&quot;: &quot;玫&quot;
+        },
+        {
+          &quot;start&quot;: 226.33,
+          &quot;end&quot;: 226.49,
+          &quot;word&quot;: &quot;瑰&quot;
+        },
+        {
+          &quot;start&quot;: 226.49,
+          &quot;end&quot;: 226.61,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 226.61,
+          &quot;end&quot;: 226.81,
+          &quot;word&quot;: &quot;美&quot;
+        },
+        {
+          &quot;start&quot;: 226.81,
+          &quot;end&quot;: 227.05,
+          &quot;word&quot;: &quot;麗&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 227.05,
+      &quot;end&quot;: 229.21,
+      &quot;text&quot;: &quot;那么这家就平天了&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 227.05,
+          &quot;end&quot;: 227.61,
+          &quot;word&quot;: &quot;那么&quot;
+        },
+        {
+          &quot;start&quot;: 227.61,
+          &quot;end&quot;: 227.87,
+          &quot;word&quot;: &quot;这&quot;
+        },
+        {
+          &quot;start&quot;: 227.87,
+          &quot;end&quot;: 228.19,
+          &quot;word&quot;: &quot;家&quot;
+        },
+        {
+          &quot;start&quot;: 228.19,
+          &quot;end&quot;: 228.63,
+          &quot;word&quot;: &quot;就&quot;
+        },
+        {
+          &quot;start&quot;: 228.63,
+          &quot;end&quot;: 228.87,
+          &quot;word&quot;: &quot;平&quot;
+        },
+        {
+          &quot;start&quot;: 228.87,
+          &quot;end&quot;: 229.07,
+          &quot;word&quot;: &quot;天&quot;
+        },
+        {
+          &quot;start&quot;: 229.07,
+          &quot;end&quot;: 229.21,
+          &quot;word&quot;: &quot;了&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 229.21,
+      &quot;end&quot;: 231.19,
+      &quot;text&quot;: &quot;很多的生气和色彩&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 229.21,
+          &quot;end&quot;: 229.39,
+          &quot;word&quot;: &quot;很多&quot;
+        },
+        {
+          &quot;start&quot;: 229.39,
+          &quot;end&quot;: 229.65,
+          &quot;word&quot;: &quot;的&quot;
+        },
+        {
+          &quot;start&quot;: 229.65,
+          &quot;end&quot;: 229.87,
+          &quot;word&quot;: &quot;生&quot;
+        },
+        {
+          &quot;start&quot;: 229.87,
+          &quot;end&quot;: 230.13,
+          &quot;word&quot;: &quot;气&quot;
+        },
+        {
+          &quot;start&quot;: 230.13,
+          &quot;end&quot;: 230.31,
+          &quot;word&quot;: &quot;和&quot;
+        },
+        {
+          &quot;start&quot;: 230.31,
+          &quot;end&quot;: 230.53,
+          &quot;word&quot;: &quot;色&quot;
+        },
+        {
+          &quot;start&quot;: 230.53,
+          &quot;end&quot;: 231.19,
+          &quot;word&quot;: &quot;彩&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 231.19,
+      &quot;end&quot;: 233.13,
+      &quot;text&quot;: &quot;让每一个人都觉得&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 231.19,
+          &quot;end&quot;: 231.51,
+          &quot;word&quot;: &quot;让&quot;
+        },
+        {
+          &quot;start&quot;: 231.51,
+          &quot;end&quot;: 231.93,
+          &quot;word&quot;: &quot;每&quot;
+        },
+        {
+          &quot;start&quot;: 231.93,
+          &quot;end&quot;: 232.21,
+          &quot;word&quot;: &quot;一个&quot;
+        },
+        {
+          &quot;start&quot;: 232.21,
+          &quot;end&quot;: 232.55,
+          &quot;word&quot;: &quot;人&quot;
+        },
+        {
+          &quot;start&quot;: 232.55,
+          &quot;end&quot;: 232.91,
+          &quot;word&quot;: &quot;都&quot;
+        },
+        {
+          &quot;start&quot;: 232.91,
+          &quot;end&quot;: 233.13,
+          &quot;word&quot;: &quot;觉得&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 233.13,
+      &quot;end&quot;: 235.03,
+      &quot;text&quot;: &quot;我们家也要有些话&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 233.13,
+          &quot;end&quot;: 233.75,
+          &quot;word&quot;: &quot;我们&quot;
+        },
+        {
+          &quot;start&quot;: 233.75,
+          &quot;end&quot;: 233.95,
+          &quot;word&quot;: &quot;家&quot;
+        },
+        {
+          &quot;start&quot;: 233.95,
+          &quot;end&quot;: 234.25,
+          &quot;word&quot;: &quot;也&quot;
+        },
+        {
+          &quot;start&quot;: 234.25,
+          &quot;end&quot;: 234.43,
+          &quot;word&quot;: &quot;要&quot;
+        },
+        {
+          &quot;start&quot;: 234.43,
+          &quot;end&quot;: 234.61,
+          &quot;word&quot;: &quot;有&quot;
+        },
+        {
+          &quot;start&quot;: 234.61,
+          &quot;end&quot;: 234.79,
+          &quot;word&quot;: &quot;些&quot;
+        },
+        {
+          &quot;start&quot;: 234.79,
+          &quot;end&quot;: 235.03,
+          &quot;word&quot;: &quot;话&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 236.07,
+      &quot;end&quot;: 237.85,
+      &quot;text&quot;: &quot;其实是一个引导&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 236.07,
+          &quot;end&quot;: 236.55,
+          &quot;word&quot;: &quot;其实&quot;
+        },
+        {
+          &quot;start&quot;: 236.55,
+          &quot;end&quot;: 236.95,
+          &quot;word&quot;: &quot;是&quot;
+        },
+        {
+          &quot;start&quot;: 236.95,
+          &quot;end&quot;: 237.25,
+          &quot;word&quot;: &quot;一个&quot;
+        },
+        {
+          &quot;start&quot;: 237.25,
+          &quot;end&quot;: 237.65,
+          &quot;word&quot;: &quot;引&quot;
+        },
+        {
+          &quot;start&quot;: 237.65,
+          &quot;end&quot;: 237.85,
+          &quot;word&quot;: &quot;导&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 237.85,
+      &quot;end&quot;: 238.77,
+      &quot;text&quot;: &quot;引导小贝&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 237.85,
+          &quot;end&quot;: 238.23,
+          &quot;word&quot;: &quot;引&quot;
+        },
+        {
+          &quot;start&quot;: 238.23,
+          &quot;end&quot;: 238.41,
+          &quot;word&quot;: &quot;导&quot;
+        },
+        {
+          &quot;start&quot;: 238.41,
+          &quot;end&quot;: 238.59,
+          &quot;word&quot;: &quot;小&quot;
+        },
+        {
+          &quot;start&quot;: 238.59,
+          &quot;end&quot;: 238.77,
+          &quot;word&quot;: &quot;贝&quot;
+        }
+      ]
+    },
+    {
+      &quot;start&quot;: 238.77,
+      &quot;end&quot;: 239.85,
+      &quot;text&quot;: &quot;不是说需要&quot;,
+      &quot;words&quot;: [
+        {
+          &quot;start&quot;: 238.77,
+          &quot;end&quot;: 238.97,
+          &quot;word&quot;: &quot;不是&quot;
+        },
+        {
+          &quot;start&quot;: 238.97,
+          &quot;end&quot;: 239.19,
+          &quot;word&quot;: &quot;说&quot;
+        },
+        {
+          &quot;start&quot;: 239.19,
+          &quot;end&quot;: 239.85,
+          &quot;word&quot;: &quot;需要&quot;
+        }
+      ]
+    }
+  ],
+  &quot;publication_note&quot;: &quot;ASR text, timestamps and engine/model fields are unchanged. The former derived local wav/ogg source_audio path was replaced by the public corpus source path for publication; source audio is not bundled.&quot;
+}
+</code></pre></details>
+<details class="document-fold reference"><summary><span>TextGrid 參考文字</span><small>原始公開標註 · 非 ASR 輸出</small></summary><div class="details-body">
+<p class="notice">以下只列資料集中可解析到的<strong>非靜音片段</strong>與 speaker ID。它用來核對模型錯字，不代表 ASR 自己完成了講者分離，靜音段與重疊發言仍受原始標註及切分方式影響，不宜作為精準 WER 或完整會議結論。</p>
+<h1 id="reference-0">Ground Truth Transcript (AISHELL-4 TextGrid reference)</h1>
+<p class="list-item depth-0">Meeting: train_S_20200807_S_R001S02C01</p>
+<p class="list-item depth-0">Speakers identified in source: 001-F, 002-M, 004-F, 005-F, 006-F</p>
+<p class="list-item depth-0">First 240 seconds reference; source: AISHELL/AISHELL-4</p>
+<p class="list-item depth-0">This is the reference transcript NOT produced by ASR; for verification only.</p>
+<div class="transcript-row"><span class="timestamp">00:00:07 <span class="range">→</span> 00:00:08</span><span class="utterance"><span class="speaker">006-F</span>零零二主持人</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:09 <span class="range">→</span> 00:00:11</span><span class="utterance"><span class="speaker">001-F</span>零零七鲜花博主</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:09 <span class="range">→</span> 00:00:09</span><span class="utterance"><span class="speaker">005-F</span>零</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:11 <span class="range">→</span> 00:00:15</span><span class="utterance"><span class="speaker">005-F</span>零零八抖音代理商</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:17 <span class="range">→</span> 00:00:19</span><span class="utterance"><span class="speaker">002-M</span>零幺零快手代理商</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:19 <span class="range">→</span> 00:00:23</span><span class="utterance"><span class="speaker">004-F</span>零幺幺微视经销商</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:23 <span class="range">→</span> 00:00:31</span><span class="utterance"><span class="speaker">006-F</span>行好的，今天有幸请到了我们的鲜花博主来为我们解答一些呃鲜花上的知识</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:31 <span class="range">→</span> 00:00:35</span><span class="utterance"><span class="speaker">006-F</span>各位都有什么想问的，可以问我们的鲜花博主</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:38 <span class="range">→</span> 00:00:55</span><span class="utterance"><span class="speaker">001-F</span>嗯鲜花呢它是有的是花期是不一样的，有的花期比较长，就像康乃馨有的花期呢就比较短，像玫瑰有的花呢是干花儿是可以做，干花儿用的比如像麦秆儿菊虽然干了依然是保持得很</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:55 <span class="range">→</span> 00:00:58</span><span class="utterance"><span class="speaker">001-F</span>鲜艳的样子，它是可以做干花用的</span></div>
+<div class="transcript-row"><span class="timestamp">00:00:58 <span class="range">→</span> 00:01:09</span><span class="utterance"><span class="speaker">001-F</span>呃像呃还有能做干花像勿忘我呃，对这种满天星的都可以做，干花作为装饰或者说在家居浴室就是用一些</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:09 <span class="range">→</span> 00:01:23</span><span class="utterance"><span class="speaker">001-F</span>小小小小心思做一些呃小装饰品，呃鲜艳的时候做做配花，等它干的时候，呃依然可以就像标本一样，呃但是呃有些我看的一些小装饰品他们做的也也很不错</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:23 <span class="range">→</span> 00:01:30</span><span class="utterance"><span class="speaker">001-F</span>嗯根据大家的需要，如果有什么嗯嗯想咨询的话，今天我们可以一起学习探讨</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:30 <span class="range">→</span> 00:01:38</span><span class="utterance"><span class="speaker">005-F</span>好，我这儿有一个问题，就是我们旗下这种卖卖鲜花的这种呃直播</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:38 <span class="range">→</span> 00:01:42</span><span class="utterance"><span class="speaker">005-F</span>博主也是比较多的。但是我看他们呢</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:42 <span class="range">→</span> 00:01:48</span><span class="utterance"><span class="speaker">005-F</span>呃&lt;sil&gt;这些卖的鲜花，像什么类似于玫瑰啦</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:48 <span class="range">→</span> 00:01:52</span><span class="utterance"><span class="speaker">005-F</span>康乃馨呐这些东西，我觉得它们就是</span></div>
+<div class="transcript-row"><span class="timestamp">00:01:53 <span class="range">→</span> 00:02:00</span><span class="utterance"><span class="speaker">005-F</span>比较普通。我想说就是有什么花就是比较好养又比较好卖的吗</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:00 <span class="range">→</span> 00:02:12</span><span class="utterance"><span class="speaker">001-F</span>其实你刚才说到这两种花、康乃馨，呃玫瑰花其实都是很常见，也很深受大众喜欢的，也比较好好养也好卖</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:12 <span class="range">→</span> 00:02:15</span><span class="utterance"><span class="speaker">001-F</span>呃玫瑰花呢虽然它有刺儿，但是呢</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:15 <span class="range">→</span> 00:02:31</span><span class="utterance"><span class="speaker">001-F</span>嗯它的香香味馥郁，而且呃玫瑰是，象征着爱情嘛，呃不单单其实玫瑰花不单单是送给情人爱人的，呃也也可以呃在很多的地方用到，嗯我们可以在就是做直播的时候嗯&lt;sil&gt;</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:20 <span class="range">→</span> 00:02:20</span><span class="utterance"><span class="speaker">005-F</span>嗯</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:31 <span class="range">→</span> 00:02:42</span><span class="utterance"><span class="speaker">001-F</span>不单单嗯就是只是展示这个花，我们也可以把这个花语告诉大家，比如说一枝代表着一生一世，两枝代表成双成对</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:42 <span class="range">→</span> 00:02:53</span><span class="utterance"><span class="speaker">001-F</span>啊三枝呃花是代表什么？包括十九枝二十五枝，呃十九枝花呢是爱你到最高点，呃其实在卖的时候，呃如果是一枝</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:53 <span class="range">→</span> 00:02:55</span><span class="utterance"><span class="speaker">001-F</span>虽然是说它的寓意很好，是</span></div>
+<div class="transcript-row"><span class="timestamp">00:02:55 <span class="range">→</span> 00:03:01</span><span class="utterance"><span class="speaker">001-F</span>呃一心一意对吧？或者说一生一世，但是如果十一枝呢对不对</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:01 <span class="range">→</span> 00:03:09</span><span class="utterance"><span class="speaker">001-F</span>十九枝是爱你到最高点，呃如果是呃条件经济条件稍微允许一点的话，他可能会买十九枝</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:09 <span class="range">→</span> 00:03:17</span><span class="utterance"><span class="speaker">001-F</span>或者根据女朋友的年龄或者给你妻子的她们结婚那个周年去买花嗯</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:17 <span class="range">→</span> 00:03:24</span><span class="utterance"><span class="speaker">001-F</span>如果说可以买卖出去一大束，我们为什么只卖一枝呢，啊让他把这个花语也告诉</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:24 <span class="range">→</span> 00:03:28</span><span class="utterance"><span class="speaker">001-F</span>购花人想买花的人呃让让这就是</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:28 <span class="range">→</span> 00:03:40</span><span class="utterance"><span class="speaker">001-F</span>促进消费吧，呃让想买花的人多买花，让不想买花的人买一枝花，你要路过呃帮助他们养花的就是有花的家</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:40 <span class="range">→</span> 00:03:51</span><span class="utterance"><span class="speaker">001-F</span>屋子跟没有花的屋子不一样，我们一进家之后有百合的香味有玫瑰的美丽，那么这个家就平添了许多的生气和色彩</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:51 <span class="range">→</span> 00:03:56</span><span class="utterance"><span class="speaker">001-F</span>让每一个人都觉得我们家也要有鲜花嗯</span></div>
+<div class="transcript-row"><span class="timestamp">00:03:56 <span class="range">→</span> 00:04:04</span><span class="utterance"><span class="speaker">001-F</span>其实是一个引导引导消费，不是说需要需要花儿吗我们就卖给他，我不需要人家不需要。其实</span></div></div></details>
+<p class="end-note"><a href="../index.html">回到首頁</a> · <a href="#content">頁首 ↑</a></p></section></main>
+<footer class="site-footer"><span>MEETING RECORD / PUBLIC SAMPLES</span><p>本網站為本機 CPU ASR 的流程驗證，非已核准會議紀錄。<a href="../index.html#limits">用途界線</a></p></footer>
+</body></html>

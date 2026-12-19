@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.download-venv/
+.hf-venv/
+.DS_Store
+*.wav
+*.flac
+*.ogg
+*.oga
+# Real source audio stays outside the published examples.

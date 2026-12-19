@@ -1,0 +1,192 @@
+/* Purpose-first and explicit process layout. Kept separate from meeting typography. */
+.project-kicker {
+  color: #983e25;
+  font: 11px/1.7 var(--mono);
+  letter-spacing: .13em;
+  margin: 0 0 34px;
+}
+.intro {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 64px 5vw 47px;
+}
+.intro h1 {
+  max-width: 800px;
+  margin-bottom: 32px;
+  font-size: clamp(46px, 6.3vw, 76px);
+  line-height: 1.2;
+  letter-spacing: -.055em;
+}
+.intro h1 em { color: var(--accent); font-style: normal; }
+.intro-summary { max-width: 777px; }
+.intro-summary > h2 {
+  font-family: var(--sans);
+  font-size: 22px;
+  line-height: 1.6;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+.intro-lead { max-width: 700px; color: #4f5951; line-height: 1.95; }
+.intro-lead > strong { color: var(--ink); }
+.intro-purpose { max-width: 700px; color: var(--muted); font-size: 14px; line-height: 1.95; }
+.intro-purpose > strong { color: var(--accent-dark); font-weight: 500; }
+.project-repo {
+  position: relative;
+  max-width: 890px;
+  margin-top: 31px;
+  padding: 20px 26px;
+  border-top: 1px solid #b4bea8;
+  border-bottom: 1px solid #b4bea8;
+  background: #e8ebdf;
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 6px 20px;
+  font-size: 13px;
+}
+.project-repo > span { font: 10px/2 var(--mono); color: #606b54; letter-spacing: .025em; padding-top: 3px; }
+.project-repo > strong { font-size: 14px; font-weight: 600; }
+.project-repo > p { margin: 0; grid-column: 2; color: #5c6257; line-height: 1.85; font-size: 12px; }
+.project-repo .owner-link, .project-repo .github-link {
+  grid-column: 2;
+  justify-self: start;
+  margin: 5px 0 2px;
+  padding: 7px 14px;
+  background: var(--dark);
+  color: #f8f8ee;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.project-repo .owner-link:hover, .project-repo .github-link:hover { background: #454e40; color: white; }
+.project-repo > p.small-note { font-size: 10px; padding-top: 5px; }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin: 27px 0; }
+.main-cta { padding: 13px 18px; background: var(--accent-dark); color: #fffaf4; font-size: 13px; text-decoration: none; }
+.main-cta:hover { background: var(--accent); color: white; }
+.main-cta span { margin-left: 24px; }
+.sample-cta { color: var(--ink); font-size: 13px; padding: 13px 0; border-bottom: 1px solid var(--ink); text-decoration: none; }
+.intro-nature { font: 10px/1.9 var(--mono); color: var(--muted); margin-top: 17px; }
+.at-a-glance {
+  max-width: 1100px;
+  margin: 0 auto 81px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.at-a-glance article { padding: 27px 28px 29px; }
+.at-a-glance article + article { border-left: 1px solid var(--line); }
+.at-a-glance article > span { font: 10px/1.6 var(--mono); color: #87533d; }
+.at-a-glance h2 { margin: 14px 0 12px; font: 500 18px/1.5 var(--sans); letter-spacing: -.025em; }
+.at-a-glance p { font-size: 12px; margin: 0; color: var(--muted); }
+.workflow-section { max-width: 1120px; margin: 0 auto; padding: 0 5vw 83px; }
+.workflow-section .section-heading { max-width: 835px; }
+.workflow-section h2 { font-size: clamp(31px, 3.5vw, 44px); margin-bottom: 25px; }
+.workflow-map {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #4f6345;
+  font: 13px/1.7 var(--mono);
+  letter-spacing: -.02em;
+  margin-bottom: 34px;
+}
+.workflow-map strong { padding: 6px 8px; background: #e7eada; border: 1px solid #cbd5bf; font-weight: 400; }
+.workflow-map span { font-size: 14px; color: var(--accent); }
+.workflow { list-style: none; padding-left: 0; margin: 0; counter-reset: phase; }
+.workflow-step { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 24px; border-top: 1px solid #b5c2a5; padding: 30px 0 37px; }
+.workflow-step:last-child { border-bottom: 1px solid #b5c2a5; }
+.step-marker { font: 37px/1.3 var(--serif); color: #a25232; letter-spacing: -.045em; }
+.step-body > h3 { margin-bottom: 15px; font: 500 23px/1.55 var(--sans); letter-spacing: -.025em; }
+.step-body > p { max-width: 855px; font-size: 14px; line-height: 1.95; color: #50594f; }
+.step-body code { display: block; width: max-content; max-width: 100%; margin-top: 12px; font-size: 11px; line-height: 1.85; background: #edf0e4; color: #384a31; padding: 3px 7px; overflow-wrap: anywhere; }
+.step-artifact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 27px;
+  margin: 23px 0;
+}
+.step-artifact > div { background: #fffef7; border: 1px solid #d5dcc7; border-top: 2px solid #819573; padding: 21px 23px 17px; }
+.step-artifact > div > span:first-child { display: block; margin-bottom: 10px; font: 10px/1.7 var(--mono); color: #68775a; letter-spacing: .04em; }
+.step-artifact strong { display: block; font-size: 14px; line-height: 1.8; font-weight: 500; }
+.step-artifact > div > span:not(:first-child) { display: block; font-size: 12px; color: #616e58; margin-top: 13px; }
+.step-artifact code { font: 11px/1.7 var(--mono); }
+.step-artifact.half > div { min-height: 170px; }
+.command-block { margin: 22px 0; padding: 15px 18px; background: #e9ece2; border-left: 2px solid #8ea37b; }
+.command-block > span { font: 10px/1.6 var(--mono); color: #5f7051; }
+.command-block code { background: transparent; padding-left: 0; font-size: 11px; color: #3d4f34; white-space: pre-wrap; }
+.step-note { background: #efede5; padding: 13px 17px; color: #656853 !important; font-size: 12px !important; }
+.workflow-note { margin-top: 24px; padding: 25px 28px; background: var(--dark); color: #dce1d2; font-size: 13px; line-height: 1.95; }
+.workflow-note > strong { display: block; color: #e5bb99; font: 12px/1.7 var(--mono); margin-bottom: 11px; }
+.tool-list { margin: 0; border-top: 1px solid #9cac8c; }
+.tool-list > div { display: grid; grid-template-columns: 265px 1fr; border-bottom: 1px solid var(--line); padding: 18px 0; font-size: 13px; }
+.tool-list dt { font: 14px/1.8 var(--mono); color: var(--ink); flex-shrink: 0; }
+.tool-list dd { margin: 0; display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap; }
+.tool-list dd strong { min-width: 150px; font-weight: 500; }
+.tool-list dd span { flex: 1; min-width: 300px; font-size: 12px; color: var(--muted); }
+.tool-list dd a { font-size: 11px; }
+@media (max-width: 1100px) {
+  .at-a-glance { margin-left: 5vw; margin-right: 5vw; }
+  .tool-list dd span { min-width: 220px; }
+  .sample-section { margin-top: 0; }
+}
+@media (max-width: 760px) {
+  .intro { padding-top: 46px; }
+  .intro h1 { font-size: clamp(42px, 7.8vw, 62px); }
+  .intro-summary { max-width: 635px; }
+  .project-repo { grid-template-columns: 110px 1fr; padding-left: 20px; padding-right: 20px; }
+  .at-a-glance { grid-template-columns: 1fr; margin-bottom: 59px; }
+  .at-a-glance article + article { border-left: 0; border-top: 1px solid var(--line); }
+  .at-a-glance article { padding: 23px 20px; }
+  .at-a-glance h2 { margin: 9px 0; }
+  .workflow-step { grid-template-columns: 52px minmax(0, 1fr); gap: 18px; }
+  .step-artifact { gap: 18px; }
+  .step-artifact > div { padding: 18px 17px; }
+  .step-body > h3 { font-size: 22px; }
+  .tool-list > div { grid-template-columns: 175px 1fr; column-gap: 10px; }
+  .tool-list dd { gap: 6px 14px; }
+  .tool-list dd span { min-width: 100%; }
+}
+@media (max-width: 500px) {
+  .intro { padding-left: 6vw; padding-right: 6vw; }
+  .intro h1 { font-size: 43px; margin-bottom: 26px; }
+  .intro-summary > h2 { font-size: 19px; }
+  .intro-lead { font-size: 14px; }
+  .project-kicker { font-size: 9px; margin-bottom: 24px; }
+  .project-repo { display: block; padding: 19px 20px; margin-left: -4px; margin-right: -4px; }
+  .project-repo > span { display: block; margin-bottom: 9px; }
+  .project-repo > p { margin-top: 10px; }
+  .project-repo .owner-link { display: inline-block; margin-top: 12px; font-size: 11px; }
+  .intro-actions { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .main-cta { width: 100%; font-size: 12px; }
+  .intro-nature { font-size: 9px; }
+  .at-a-glance { margin-left: 0; margin-right: 0; }
+  .at-a-glance article { padding-left: 6vw; padding-right: 6vw; }
+  .workflow-section { padding-left: 6vw; padding-right: 6vw; padding-bottom: 60px; }
+  .workflow-section .section-heading h2 { font-size: 30px; }
+  .workflow-map { gap: 6px; font-size: 10px; }
+  .workflow-map strong { padding: 3px 4px; }
+  .workflow-step { display: block; padding: 26px 0; }
+  .step-marker { margin-bottom: 11px; font-size: 31px; }
+  .step-body > h3 { font-size: 21px; }
+  .step-body > p { font-size: 13px; }
+  .step-artifact { grid-template-columns: 1fr; gap: 12px; }
+  .step-artifact.half > div { min-height: auto; }
+  .step-artifact > div { padding-top: 17px; padding-bottom: 17px; }
+  .command-block { margin-left: 0; padding: 12px; }
+  .tool-list > div { display: block; padding-top: 17px; padding-bottom: 21px; }
+  .tool-list dt { font-size: 12px; margin-bottom: 9px; }
+  .tool-list dd strong { display: block; margin-bottom: 4px; }
+  .tool-list dd span { min-width: 0; }
+  .tool-list dd a { margin-top: 10px; display: inline-block; }
+  .workflow-note { padding: 20px; }
+}
+@media print {
+  .intro { padding: 15px 0; }
+  .at-a-glance { margin-bottom: 0; }
+  .workflow-step { padding: 20px 0; break-inside: avoid; }
+  .step-artifact strong { font-size: 11pt; }
+  .project-repo .owner-link { color: inherit; background: transparent; padding: 0; }
+  .workflow-note { background: white; color: #232c28; border: 1px solid #999; }
+  .step-artifact > div { background: white; }
+}

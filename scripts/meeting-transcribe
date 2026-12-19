@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+VENV="${MEETING_ASR_VENV:-${XDG_DATA_HOME:-$HOME/.local/share}/meeting-record/.venv}"
+exec "$VENV/bin/python" "$ROOT/transcribe.py" "$@"
