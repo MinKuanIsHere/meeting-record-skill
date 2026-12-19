@@ -1,6 +1,6 @@
 ---
 name: meeting-record
-description: Transcribe meeting audio (or use an existing transcript) into traceable, timestamped Obsidian minutes with decisions, action items, categories and a searchable index. Use for 會議紀錄、逐字稿、會議摘要、action items, or searching archived meetings.
+description: Transcribe meeting audio (or use an existing transcript) into traceable, timestamped Obsidian minutes with decisions, action items, categories and a searchable index. Use for meeting minutes, transcripts, action items (會議紀錄, 逐字稿), or searching archived meetings.
 version: 0.2.0
 author: MinKuanIsHere, Hermes Agent
 license: MIT
@@ -15,11 +15,11 @@ metadata:
 
 Turn audio or an existing transcript into traceable Obsidian Markdown: audio source path, timestamped transcript, summary, discussion topics, decisions, action items, category and index. The ASR and vault scripts are agent-agnostic and also run from Claude Code.
 
-> 將語音或既有逐字稿整理為可追溯的 Obsidian Markdown：音檔路徑、帶時間戳逐字稿、摘要、討論主題、決議、待辦、分類與索引。**會議紀錄內文以繁體中文撰寫**，除非使用者另有要求。
+Write the minutes in Traditional Chinese unless the user asks for another language. The Chinese gap markers quoted below (e.g. 「需確認」) are the vault's fixed vocabulary; use them verbatim.
 
-Human overview: `README.md`. Architecture diagram: `assets/architecture.svg`. Static demo of four public samples: `docs/index.html`.
+Human overview: `README.md`. Traditional Chinese version of this file: `SKILL.zh-TW.md`. Architecture diagram: `assets/architecture.svg`. Static demo of four public samples: `docs/index.html`.
 
-## Pipeline · 流程
+## Pipeline
 
 ```mermaid
 flowchart LR
@@ -35,21 +35,21 @@ flowchart LR
 
 Groq cloud ASR is a separate route that needs explicit user consent; it is **not** an automatic fallback. Audio and attachments (PDF, PPTX, DOCX) are recorded by local path only; their content is never read into the minutes.
 
-### Resolving `${HERMES_SKILL_DIR}` · 路徑解析
+### Resolving `${HERMES_SKILL_DIR}`
 
 - **Via the Hermes loader:** `${HERMES_SKILL_DIR}` is replaced with this skill's installed folder each time the skill loads.
 - **From a plain clone:** `cd` to the repo root and run `export HERMES_SKILL_DIR="$PWD"`.
 - If unsure whether the loader expanded it, substitute the real installed folder. Never assume an example path is the universal install path.
 
-## When to Use · 使用時機
+## When to Use
 
-- The user provides mp3, m4a, wav, mp4, ogg, webm or an audio URL and wants minutes or a transcript. 使用者提供音檔，要整理會議紀錄／逐字稿。
-- The user already has a transcript and wants a summary, categorisation, Obsidian archiving or action items. 已有逐字稿，要摘要、分類、歸檔或列出待辦。
-- The user asks to look up past meetings, decisions or to-dos. 查詢、回顧已歸檔的會議／決議／待辦。
+- The user provides mp3, m4a, wav, mp4, ogg, webm or an audio URL and wants minutes or a transcript.
+- The user already has a transcript and wants a summary, categorisation, Obsidian archiving or action items.
+- The user asks to look up past meetings, decisions or to-dos.
 
 This skill does **not** extract content from PDF/PPTX/DOCX; it only records their paths. Use a document skill only if the user explicitly asks to read an attachment, and keep that separate from the meeting evidence.
 
-## Prerequisites · 前置需求
+## Prerequisites
 
 - Vault tool: `${HERMES_SKILL_DIR}/scripts/meeting_vault.py`, Python stdlib only; run with `python3`.
 - Local ASR lives in its own venv at `${XDG_DATA_HOME:-$HOME/.local/share}/meeting-record/.venv`. Run `transcribe.py` with **that** venv's `python`, not the system Python.
@@ -57,7 +57,7 @@ This skill does **not** extract content from PDF/PPTX/DOCX; it only records thei
 - Claude Code can reuse the same venv; nothing is tied to a running Hermes server.
 - Local processing is the default. Groq is opt-in and never used automatically. An audio URL must be downloaded first; local ASR does not accept URLs.
 
-## How to Run · 執行方式
+## How to Run
 
 Pick the output vault: the user's stated location first; otherwise the **current agent working directory**.
 
@@ -98,9 +98,9 @@ python3 "${HERMES_SKILL_DIR}/scripts/transcribe.py" '<compressed audio under 25 
 
 Default cloud model is `whisper-large-v3`; the script rejects files over 25 MB. On quota or network errors, stop and report. Never switch to another cloud service. Chunked long-audio upload is not supported in this version.
 
-## Procedure · 作業步驟
+## Procedure
 
-1. **Inventory sources.** Separate audio, existing transcripts, PDF/PPTX/DOCX/other attachments, URLs and user notes. Verify local files exist. For an audio URL, download only what the user provided and keep the original URL as the source. The user is responsible for recording consent and usage rights. *Done when:* the audio, any transcript, and the output vault are named. 確認實際處理的音檔、逐字稿與輸出 vault。
+1. **Inventory sources.** Separate audio, existing transcripts, PDF/PPTX/DOCX/other attachments, URLs and user notes. Verify local files exist. For an audio URL, download only what the user provided and keep the original URL as the source. The user is responsible for recording consent and usage rights. *Done when:* the audio, any transcript, and the output vault are named.
 2. **Initialise the vault** as in How to Run. If the target is already a `meeting-record` folder inside a vault, pass `--vault <that folder>`. Never overwrite an existing README. *Done when:* you have read back `README.md`, not just checked the exit code.
 3. **Transcribe only if needed.** Skip when a transcript exists; otherwise local, `small`, CPU int8, VAD, segment/word JSON. No cloud ASR without consent. Run long jobs with `terminal(background=true, notify_on_complete=true)` and read the returned Markdown/JSON. *Done when:* a real transcript exists with non-empty, model-produced timestamps. Do not add scenes, speakers or decisions.
 4. **Draft the minutes.** Copy the section structure of `templates/minutes.md` into a work file and fill it in. Where evidence is missing, write 「未提供／不清楚／需確認」 instead of silently dropping the field. Never infer headcount, names or roles from Speaker numbers. If an `obsidian-markdown` skill is available, follow its wikilink, property and callout conventions.
@@ -113,22 +113,22 @@ python3 "${HERMES_SKILL_DIR}/scripts/meeting_vault.py" archive \
   --vault '<vault>' --minutes '<draft.md>' \
   --transcript '<transcript.md>' --audio '<original audio>' \
   --attachment '<path-only attachment.pdf>' --date YYYY-MM-DD \
-  --title '主題' --category '分類' --summary '索引用摘要' \
-  --tags '主題標籤' --unresolved '需要使用者補充的項目' --slug '短中文主題'
+  --title '<topic>' --category '<category>' --summary '<index summary>' \
+  --tags '<tags>' --unresolved '<item the user must fill in>' --slug '<short topic>'
 ```
 
 `--attachment` and `--unresolved` can repeat. `--audio` must be a real local file; record a URL in the body, or the downloaded file's path. With no audio, do not fake a placeholder; the tool records the gap. *Done when:* you have read back the note, the transcript, and both the root and category README.
 
-8. **Report.** Give the saved path, category, number of decisions and action items and index status, then a short list of what the user must fill in (names, dates, deadlines) and any audio-quality limits. 回報存放路徑、分類、決議數、待辦數，並列出待補資料。
+8. **Report.** Give the saved path, category, number of decisions and action items and index status, then a short list of what the user must fill in (names, dates, deadlines) and any audio-quality limits.
 
-## Search and Index Maintenance · 搜尋與索引維護
+## Search and Index Maintenance
 
 - To search history, read the vault and category `README.md` indexes first, then open matching notes. Do not scan every transcript. `python3 "${HERMES_SKILL_DIR}/scripts/meeting_vault.py" search --vault '<vault>' --query 'rag'` searches the index fields.
 - `search` covers title/category/tags/summary only, not transcript full text or semantic search. For specific quotes or decisions, also grep the note bodies, and do not claim a hit means the result set is complete.
 - After the user edits metadata, moves or deletes notes or categories, run `rebuild-index`. Edits inside the automated index block are overwritten on rebuild; text outside it is kept. Open-action counts come from the unchecked boxes in each note.
-- Only after human review may `status: draft` become `approved` (then rebuild the index). Never self-approve a fresh draft. 未經人工確認不得自行改為 approved。
+- Only after human review may `status: draft` become `approved` (then rebuild the index). Never self-approve a fresh draft.
 
-## Verification · 驗證
+## Verification
 
 ```bash
 python3 "${HERMES_SKILL_DIR}/scripts/test_meeting_vault.py" -v
@@ -141,16 +141,16 @@ python3 "${HERMES_SKILL_DIR}/scripts/test_transcribe.py" -v
 - New or edited meetings appear in the root and category README, wikilinks between note and transcript resolve, and source paths are traceable.
 - On a duplicate file or a non-zero exit, stop; do not report success. Even when metadata looks right, read the saved files to confirm location and content.
 
-## Pitfalls · 常見陷阱
+## Pitfalls
 
 - Local ASR needs the 3.11 venv; otherwise `transcribe.py` reports an ImportError. Do not force `pip install` into a PEP 668 system Python.
-- faster-whisper downloads its model from Hugging Face on first use; a finished download is not a finished transcription. Only reading segments confirms completion. Mandarin output may mix Simplified/Traditional characters and contain typos; the audio is the source of truth. 中文結果可能簡繁混雜或有錯字，以原始語音為準。
+- faster-whisper downloads its model from Hugging Face on first use; a finished download is not a finished transcription. Only reading segments confirms completion. Mandarin output may mix Simplified/Traditional characters and contain typos; the audio is the source of truth.
 - Automatic chunking/resume for long audio is not implemented. Run in the background and poll; do not blindly rerun a whole meeting after a failure or timeout. For Groq files over 25 MB, prefer local ASR or a confirmed manual split.
 - pyannote is not bundled: it needs a heavier install, Hugging Face model terms and a download. Anonymous speakers are not real names.
 - `archive` refusing to overwrite is not deduplication. If the meeting already exists, read the old note and decide whether to amend it; never work around the refusal by creating duplicates.
 - Loader paths differ per agent. Hermes uses `~/.hermes/skills/productivity/meeting-record/`; Claude Code can reuse the same scripts and ASR venv. Restart the session after editing the skill. Past transcript timings are not a benchmark for long recordings.
 
-## Data and Models · 資料與模型
+## Data and Models
 
 | Item | Use in this project | Limits |
 | --- | --- | --- |
@@ -163,7 +163,7 @@ python3 "${HERMES_SKILL_DIR}/scripts/test_transcribe.py" -v
 
 Sources, clip sizes, timings and download/trim commands: `examples/README.md`. Corpus licenses stay with their owners; this repo's MIT license covers only the skill and site tooling.
 
-## Published Examples and Site · 公開範例與網站
+## Published Examples and Site
 
 - `docs/index.html`: project overview and five-step tools/outputs, followed by an Obsidian-style file tree + Markdown reader, generated by `scripts/build_site.py` from `vault-example/` and `examples/`.
 - `vault-example/`: read-only public snapshot (two READMEs, four drafts, four transcripts); no `.obsidian/` or audio, never written back.
