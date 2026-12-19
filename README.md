@@ -1,68 +1,107 @@
 # meeting-record-skill
 
-將語音或現有逐字稿整理成可追溯的 Obsidian Markdown 會議草稿：包含時間戳、摘要、討論重點、決議與 action items 欄位、分類及索引。預設本地 CPU 轉錄，不上傳音訊。
+An agent skill that turns meeting audio (or an existing transcript) into **traceable, timestamped Obsidian minutes**: summary, discussion topics, decisions, action items, categories and a searchable index. Transcription runs **locally on CPU** by default; audio is never uploaded unless you explicitly opt in.
 
-## 查看已完成的展示網站
+> 將會議錄音或既有逐字稿整理成**可追溯、帶時間戳**的 Obsidian 會議紀錄：摘要、討論主題、決議、待辦、分類與可搜尋索引。預設以**本機 CPU** 轉錄，除非明確同意，否則不上傳音訊。
 
-靜態網站位於 `docs/`。同一份主頁先摘要技能用途與「工具／產出對照」五步方法，再提供仿 Obsidian vault 的檔案樹及 Markdown reader；下半部是 demo，不取代替 workflow 頁面。根目錄 README／分類 README／四份草稿和四份對應逐字稿都可在同一個 viewer 讀取，保留未審的 draft 狀態與 metadata。
+Built for [Hermes Agent](https://github.com/NousResearch/hermes-agent); the scripts also work from Claude Code or any agent that can run Python.
+主要為 Hermes Agent 設計，腳本同樣可由 Claude Code 或其他能執行 Python 的 agent 使用。
 
-- `vault-example/`：repo 內可直接重建的公開 vault mirror，共 10 份 Markdown，讀取時不寫回原 vault。
-- `docs/index.html`：主要用途與檔案閱讀入口。檔案樹可展開、主文／逐字稿 tab 互相切換、README 的 Wikilink 可直接進入主文。
-- `docs/vault-docs/<原始相對路徑>.html`：十份沒有 JavaScript 也能開啟的靜態 HTML 鏡映，保留實際檔名 path 僅附加輸出用 `.html`。
-- `docs/meetings/<sample-id>.html`： four public sample details，保留資料說明、ASR 和 audio 取得方法；這不是額外一層 vault 資料夾。
-- `examples/`：公開語料來源、原始 ASR 片段 Markdown 與不可混為講者辨識的 TextGrid 參考。
+**Live demo · 線上展示：** https://minkuanishere.github.io/meeting-record-skill/
 
-- 離線閱讀：直接用 Windows 或 Mac 瀏覽器開啟 `docs/index.html`
-- 本機預覽：`python3 -m http.server 8000 --directory docs`，再開啟 `http://localhost:8000`
-- GitHub Pages：Settings → Pages → Deploy from a branch → 選擇分支與 `/docs`
-- 不需要 npm、前端框架或外部 CDN；GitHub Pages 的 `.nojekyll` 已包含
-- 首次發布請用 `main` 分支的 `/docs`，網站入口會根目錄對應 `docs/index.html`；詳細手動步驟見 `PUBLISHING.md`。
-- 修改 `vault-example/` 的 Markdown 或 `examples/` 後，執行 `python3 scripts/build_site.py` 重新生成網站；修改資料清單 `examples/manifest.json` 也使用同一步驟
-- 指定 read-only vault：`python3 scripts/build_site.py --vault /absolute/path/to/vault`。不會同步／移動／核准原 vault，公開私人資料前先審查 PII。
-- 不需 ASR venv 或神經模型即可重建 viewer；DOM 互動採本地 `assets/explorer.js`，停用時可以照 fallback 閱讀不同檔案。
+## Architecture · 架構流程
 
-## 文件
+![meeting-record pipeline: input → optional local ASR → timestamped transcript → evidence-based draft → archive → Obsidian vault → human review](assets/architecture.svg)
 
-- `SKILL.md`：給 Hermes Agent 或相容 skill loader 使用的完整作業流程
-- `references/OUTPUT.md`：Obsidian vault CLI 的完整輸入與輸出
-- `examples/README.md`：四組公開樣本的來源、授權注意、重現方法與結果
-- `docs/`：可直接查看的靜態 HTML 成果。音訊不納入 repo，使用者須從各原始來源自行取得
+1. **Input** — an audio file or an existing transcript. Existing transcripts skip ASR.
+   輸入音檔或既有逐字稿；已有逐字稿就不重新轉錄。
+2. **Local ASR** — `scripts/transcribe.py` with faster-whisper (CPU int8, VAD, segment + word timestamps). Groq cloud ASR is a separate, opt-in route that requires `--allow-upload` and explicit consent.
+   本地 faster-whisper 轉錄；Groq 雲端是需明確同意的獨立選項，不是自動備援。
+3. **Draft** — the agent fills `templates/minutes.md`, citing transcript timestamps for every decision and action item. Missing owners, dates or deadlines are marked as unknown, never invented.
+   依模板整理草稿，每項決議與待辦附時間戳；缺漏標示「需確認」，不捏造。
+4. **Archive** — `scripts/meeting_vault.py archive` names the note, files it into a category, links the transcript and rebuilds the indexes.
+   歸檔工具負責命名、分類、連結逐字稿並重建索引。
+5. **Review** — notes stay `status: draft` until a human approves them. Search reads the README indexes first.
+   紀錄維持草稿狀態，人工確認後才改為 approved。
 
-## 流程概覽
+## Quick start · 快速開始
 
-```mermaid
-flowchart LR
-    S[本地音訊 / 既有逐字稿] --> C{已有逐字稿?}
-    C -- 是 --> M[依模板生成會議草稿]
-    C -- 否 --> A[faster-whisper<br/>本地 CPU int8]
-    A --> T[時間戳逐字稿 Markdown + JSON]
-    T --> M
-    M --> V[meeting_vault.py archive]
-    V --> O[Obsidian vault 索引與草稿]
-    O --> R[Readback / 搜尋 / 人工核准]
+```bash
+# 1. Local ASR environment (Python 3.11 venv via uv) · 建立本地 ASR 環境
+bash scripts/setup_asr.sh
+
+# 2. Create or reuse a vault · 建立或沿用 vault
+python3 scripts/meeting_vault.py init --vault /path/to/vault
+
+# 3. Transcribe locally · 本地轉錄
+"${XDG_DATA_HOME:-$HOME/.local/share}/meeting-record/.venv/bin/python" \
+  scripts/transcribe.py /path/to/audio.m4a \
+  --engine local --model small --language zh --threads 4 \
+  --output-prefix /path/to/work/meeting
+
+# 4. Draft minutes from templates/minutes.md, then archive · 整理草稿後歸檔
+python3 scripts/meeting_vault.py archive --vault /path/to/vault \
+  --minutes draft.md --transcript /path/to/work/meeting-transcript.md \
+  --audio /path/to/audio.m4a --date 2026-12-19 \
+  --title 'Weekly sync' --category '實驗室週會' --summary 'One-line summary'
+
+# 5. Search the index · 搜尋索引
+python3 scripts/meeting_vault.py search --vault /path/to/vault --query 'rag'
 ```
 
-四個範例均使用 `faster-whisper small`（本機 `1.2.1`）、`CTranslate2 4.9.4`、CPU int8、4 threads、中文提示、VAD、segment / word timestamps。測得單次耗時只代表當時環境與短音訊樣本，不是基準測試宣告。
+`--date` must be the real meeting date or `undated`, never a file's modified time. See `references/OUTPUT.md` for every option.
+`--date` 必須是真實會議日期或 `undated`，不可用檔案修改時間代替。完整參數見 `references/OUTPUT.md`。
 
-## 樣本與授權界線
+### Install as a Hermes skill · 安裝為 Hermes skill
 
-本 repo 的 skill 程式與網站生成腳本採 MIT（見 `LICENSE`）。範例 Markdown 及 JSON 是公開語料的衍生記錄，原始音檔的著作權屬各來源所有人；它們不自動改採 MIT。WIKITONGUES 為 Creative Commons Attribution-ShareAlike (來源頁原始維基碼 CC BY-SA 4.0; VerifiedCactus / Wikimedia Commons)，衍生展示與 minutes 保留相同授權/署名條件。
+```bash
+git clone https://github.com/MinKuanIsHere/meeting-record-skill.git \
+  ~/.hermes/skills/productivity/meeting-record
+```
 
-- AISHELL-4（Apache-2.0）：https://huggingface.co/datasets/AISHELL/AISHELL-4
-- WIKITONGUES sample：https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Changjiu_and_Chaofen_speaking_Guiyangese_(Southwestern_Mandarin).oga
+Restart the agent session so the loader picks up the skill. 重新開啟 session 讓 loader 載入。
 
-**所有會議頁都是 `status: draft` 的流程驗證成果，不是已核准的正式會議紀錄。** ASR 有錯字，不執行講者分離，不把未表決討論當成決議，也不將空白 checkbox 計為真實待辦。
+## Repository layout · 目錄結構
 
-## 核心工具與環境
+| Path | Purpose · 用途 |
+| --- | --- |
+| `SKILL.md` | Full agent procedure for Hermes or compatible loaders · 給 agent 的完整作業流程 |
+| `scripts/transcribe.py` | Local / opt-in cloud ASR → `*-transcript.md` + `.json` · 轉錄 |
+| `scripts/meeting_vault.py` | `init`, `archive`, `rebuild-index`, `search` (stdlib only) · vault 工具 |
+| `templates/minutes.md` | Minutes structure the agent fills in · 會議紀錄模板 |
+| `references/OUTPUT.md` | Vault CLI contract · 歸檔 CLI 規格 |
+| `examples/` | Four public samples: sources, ASR output, drafts · 四組公開樣本 |
+| `vault-example/` | Read-only vault snapshot used by the demo site · 展示用 vault 快照 |
+| `docs/` | Static demo site (GitHub Pages, no build step, no CDN) · 靜態展示網站 |
 
-- Python：vault、網站生成與單元測試用系統 `python3`；本地 ASR 使用 `setup_asr.sh` 建立的 Python 3.11 venv
-- `uv`：供安裝腳本建立 ASR venv
-- `faster-whisper` / CTranslate2：本地 ASR
-- `ffmpeg`：只有下載、轉碼、切片或壓縮時需要
-- 雲端 Groq：只有使用者明確同意上傳、`GROQ_API_KEY` 存在且命令加 `--allow-upload` 才會使用
-- 本專案未執行 pyannote，不能宣稱已完成 speaker diarization
+## Demo site · 展示網站
 
-## 驗證
+`docs/` is a static, Obsidian-style viewer: a file tree plus Markdown reader over `vault-example/`, and one page per public sample with its source, transcript and draft. It works offline (`docs/index.html`), with `python3 -m http.server 8000 --directory docs`, or on GitHub Pages (`main` branch, `/docs`).
+
+After editing `vault-example/` or `examples/`, regenerate with `python3 scripts/build_site.py`. To build from your own vault: `python3 scripts/build_site.py --vault /absolute/path` (read-only; only home-directory paths are redacted, so review for personal data before publishing).
+
+> `docs/` 是仿 Obsidian 的靜態檢視器，可離線開啟或部署到 GitHub Pages。修改範例後以 `build_site.py` 重新產生；用私人 vault 產生網站前，請自行檢查個資，工具只會遮蔽家目錄路徑。
+
+## Samples, data and licensing · 樣本與授權
+
+All four samples ran `faster-whisper small` 1.2.1 (CTranslate2 4.9.4, CPU int8, 4 threads, VAD). Timings are single runs on short clips, not benchmarks. Every sample note is a `status: draft` pipeline check, not approved minutes: ASR contains errors, no speaker diarization was run, and undecided discussion is not recorded as a decision.
+
+- **AISHELL-4** (Apache-2.0) — three Mandarin meetings, first 240 s each: https://huggingface.co/datasets/AISHELL/AISHELL-4
+- **WIKITONGUES** (CC BY-SA 4.0, VerifiedCactus / Wikimedia Commons) — ~90 s Guiyang dialect conversation: https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Changjiu_and_Chaofen_speaking_Guiyangese_(Southwestern_Mandarin).oga
+
+Audio is not included in this repo. The skill code and site generator are MIT (`LICENSE`); sample Markdown/JSON derived from the corpora keep their original licenses (the WIKITONGUES derivatives stay CC BY-SA 4.0).
+
+> 四組樣本皆為流程驗證草稿，非正式會議紀錄；未執行講者分離。音檔不包含在 repo 中。程式碼採 MIT；樣本衍生內容沿用原始語料授權（WIKITONGUES 為 CC BY-SA 4.0）。
+
+## Requirements · 環境需求
+
+- `python3` (stdlib) for the vault tool, site builder and tests · vault、網站與測試只需標準函式庫
+- `uv` + Python 3.11 venv for local ASR (`setup_asr.sh`) · 本地 ASR
+- `ffmpeg` only for downloading, converting or trimming audio · 只在音訊前處理時需要
+- Groq: only with explicit consent, `GROQ_API_KEY` and `--allow-upload` · 雲端僅在明確同意時使用
+- pyannote is **not** used; no speaker diarization is claimed · 未使用 pyannote，不宣稱講者分離
+
+## Tests · 測試
 
 ```bash
 python3 scripts/test_meeting_vault.py -v
@@ -71,17 +110,4 @@ python3 scripts/build_site.py --check
 python3 tests/test_site.py -v
 ```
 
-兩套 skill 單元測試不進行實際神經推理或雲端上傳；實際短音訊 ASR 產物則保存於 `examples/`。
-
-## 直接試用
-
-```bash
-bash scripts/setup_asr.sh
-python3 scripts/meeting_vault.py init --vault /path/to/vault
-"${XDG_DATA_HOME:-$HOME/.local/share}/meeting-record/.venv/bin/python" \
-  scripts/transcribe.py /path/to/audio.m4a \
-  --engine local --model small --language zh --threads 4 \
-  --output-prefix /path/to/work/meeting
-```
-
-接著依 `templates/minutes.md` 與 `SKILL.md` 的流程整理草稿，再使用 `scripts/meeting_vault.py archive` 歸檔。`--date` 必須真實已知或使用 `undated`，不能用檔案時間或匯入日冒稱會議日期。
+Unit tests run no neural inference and no cloud upload. 單元測試不執行模型推論，也不上傳。
