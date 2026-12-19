@@ -104,6 +104,9 @@ python3 <private-script>
         self.assertIn('&lt;private-script&gt;', out)
         self.assertNotIn('<b>unsafe', out)
         self.assertIn('href="#transcript"', out)
+        self.assertNotIn('href="javascript:', md.render('[x](javascript:alert(1))').lower())
+        self.assertNotIn('href=" javascript:', md.render('[x](JavaScript:alert(1))').lower())
+        self.assertIn('href="../a.md"', md.render('[x](../a.md)'))
         with self.assertRaises(ValueError):
             md.render('```bash\nnot closed')
 

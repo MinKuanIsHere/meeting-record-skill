@@ -49,8 +49,11 @@ def inline(text: str) -> str:
         return f"\x00{len(held)-1}\x00"
 
     text = re.sub(r"`([^`\n]+)`", lambda m: hold(f"<code>{esc(m.group(1))}</code>"), text)
+    # Only http(s) and relative links become hrefs; javascript:/data: etc. stay plain text.
     text = re.sub(r"\[([^]]+)\]\(([^ )]+)\)", lambda m: hold(
-        f'<a href="{esc(m.group(2))}">{esc(m.group(1))}</a>'), text)
+        f'<a href="{esc(m.group(2))}">{esc(m.group(1))}</a>'
+        if not re.match(r"[a-z][a-z0-9+.-]*:", m.group(2).strip(), re.I) or re.match(r"https?://", m.group(2).strip(), re.I)
+        else esc(m.group(1))), text)
 
     def wiki(match: re.Match) -> str:
         pair = match.group(1).split("|",1)
