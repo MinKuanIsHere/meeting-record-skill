@@ -10,7 +10,7 @@
 
 ## 架構流程
 
-![meeting-record 流程：輸入 → 本地轉錄（可略過）→ 帶時間戳逐字稿 → 依證據整理草稿 → 歸檔 → Obsidian vault → 人工審核](assets/architecture.svg)
+![meeting-record 流程：輸入 → 本地轉錄（可略過）→ 帶時間戳逐字稿 → 依證據整理草稿 → 歸檔 → Obsidian vault → 人工審核](assets/architecture.zh-TW.svg)
 
 1. **輸入**：音檔或既有逐字稿。已有逐字稿就略過轉錄。
 2. **本地轉錄**：`scripts/transcribe.py` 使用 faster-whisper（CPU int8、VAD、段落與逐字時間戳）。Groq 雲端是獨立選項，必須加 `--allow-upload` 並取得明確同意，不是自動備援。

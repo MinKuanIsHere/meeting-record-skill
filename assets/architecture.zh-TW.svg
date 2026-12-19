@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">meeting-record skill 流程</title>
+  <desc id="desc">音檔或既有逐字稿經過可略過的本地轉錄，依證據整理草稿，歸檔到含索引的 Obsidian vault，最後由人工審核。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #ffffff; }
+    .box { fill: #f6f8fa; stroke: #57606a; stroke-width: 1.5; }
+    .key { fill: #ddf4ff; stroke: #0969da; }
+    .out { fill: #dafbe1; stroke: #1a7f37; }
+    .opt { fill: #fff8c5; stroke: #9a6700; stroke-dasharray: 6 4; }
+    .line { stroke: #57606a; stroke-width: 1.8; fill: none; }
+    .dash { stroke: #9a6700; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
+    text { font-family: -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; text-anchor: middle; }
+    .t { font-size: 15px; font-weight: 600; }
+    .s { font-size: 12px; fill: #57606a; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .z { font-size: 12px; fill: #57606a; }
+    .lbl { font-size: 12px; fill: #57606a; }
+  </style>
+  <rect class="bg" width="1000" height="440"/>
+
+  <!-- 選用雲端路線 -->
+  <rect class="opt" x="530" y="12" width="200" height="50" rx="8"/>
+  <text class="t" x="630" y="33" style="font-size:13px">選用：Groq 雲端轉錄</text>
+  <text class="z" x="630" y="51">需明確同意 + --allow-upload</text>
+  <path class="dash" d="M630 62 V90"/>
+
+  <!-- 第一列：由左至右 -->
+  <rect class="box" x="30" y="90" width="200" height="84" rx="10"/>
+  <text class="t" x="130" y="118">1 · 輸入</text>
+  <text class="s" x="130" y="140">audio / transcript</text>
+  <text class="z" x="130" y="160">音檔或既有逐字稿</text>
+
+  <path class="box" d="M380 82 L470 132 L380 182 L290 132 z"/>
+  <text class="t" x="380" y="138" style="font-size:14px">已有逐字稿？</text>
+
+  <rect class="box key" x="530" y="90" width="200" height="84" rx="10"/>
+  <text class="t" x="630" y="118">2 · 本地轉錄</text>
+  <text class="s" x="630" y="140">faster-whisper · int8</text>
+  <text class="z" x="630" y="160">CPU、VAD，不上傳音訊</text>
+
+  <rect class="box" x="770" y="90" width="200" height="84" rx="10"/>
+  <text class="t" x="870" y="118">逐字稿</text>
+  <text class="s" x="870" y="140">*-transcript.md/.json</text>
+  <text class="z" x="870" y="160">帶時間戳記</text>
+
+  <path class="line" d="M230 132 H286" marker-end="url(#arrow)"/>
+  <path class="line" d="M470 132 H526" marker-end="url(#arrow)"/>
+  <text class="lbl" x="498" y="122">否</text>
+  <path class="line" d="M730 132 H766" marker-end="url(#arrow)"/>
+  <path class="line" d="M870 174 V286" marker-end="url(#arrow)"/>
+
+  <!-- 「是」捷徑 -->
+  <path class="line" d="M380 182 V232 H830 V286" marker-end="url(#arrow)"/>
+  <text class="lbl" x="560" y="225">是 · 略過轉錄</text>
+
+  <!-- 第二列：由右至左 -->
+  <rect class="box key" x="770" y="290" width="200" height="84" rx="10"/>
+  <text class="t" x="870" y="318">3 · 整理草稿</text>
+  <text class="s" x="870" y="340">templates/minutes.md</text>
+  <text class="z" x="870" y="360">決議／待辦附時間戳證據</text>
+
+  <rect class="box key" x="530" y="290" width="200" height="84" rx="10"/>
+  <text class="t" x="630" y="318">4 · 歸檔</text>
+  <text class="s" x="630" y="340">meeting_vault.py archive</text>
+  <text class="z" x="630" y="360">分類、命名、重建索引</text>
+
+  <rect class="box out" x="280" y="290" width="200" height="84" rx="10"/>
+  <text class="t" x="380" y="318">Obsidian vault</text>
+  <text class="s" x="380" y="340">minutes · transcript · index</text>
+  <text class="z" x="380" y="360">紀錄、逐字稿、分類 README</text>
+
+  <rect class="box out" x="30" y="290" width="200" height="84" rx="10"/>
+  <text class="t" x="130" y="318">5 · 人工審核</text>
+  <text class="s" x="130" y="340">readback · search</text>
+  <text class="z" x="130" y="360">draft → approved</text>
+
+  <path class="line" d="M770 332 H734" marker-end="url(#arrow)"/>
+  <path class="line" d="M530 332 H484" marker-end="url(#arrow)"/>
+  <path class="line" d="M280 332 H234" marker-end="url(#arrow)"/>
+
+  <text class="z" x="500" y="414">預設全程本機處理；附件（PDF/PPTX/DOCX）只記錄路徑，不讀取內容。</text>
+</svg>

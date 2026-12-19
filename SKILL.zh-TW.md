@@ -6,7 +6,7 @@
 
 會議紀錄內文以繁體中文撰寫，除非使用者要求其他語言。下文引用的缺漏標記（如「需確認」）是 vault 的固定用語，請原樣使用。
 
-人類導覽：`README.zh-TW.md`。架構圖：`assets/architecture.svg`。四個公開樣本的靜態展示：`docs/index.html`。
+人類導覽：`README.zh-TW.md`。架構圖：`assets/architecture.zh-TW.svg`。四個公開樣本的靜態展示：`docs/index.html`。
 
 ## 流程
 

@@ -14,40 +14,39 @@
     .opt { fill: #fff8c5; stroke: #9a6700; stroke-dasharray: 6 4; }
     .line { stroke: #57606a; stroke-width: 1.8; fill: none; }
     .dash { stroke: #9a6700; stroke-width: 1.5; fill: none; stroke-dasharray: 6 4; }
-    text { font-family: -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif; fill: #1f2328; text-anchor: middle; }
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; text-anchor: middle; }
     .t { font-size: 15px; font-weight: 600; }
     .s { font-size: 12px; fill: #57606a; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .z { font-size: 12px; fill: #57606a; }
     .lbl { font-size: 12px; fill: #57606a; }
-    .n { font-size: 11px; font-weight: 700; fill: #ffffff; }
   </style>
   <rect class="bg" width="1000" height="440"/>
 
   <!-- Optional cloud route -->
   <rect class="opt" x="530" y="12" width="200" height="50" rx="8"/>
   <text class="t" x="630" y="33" style="font-size:13px">Optional: Groq cloud ASR</text>
-  <text class="z" x="630" y="51">需明確同意 + --allow-upload</text>
+  <text class="z" x="630" y="51">explicit consent + --allow-upload</text>
   <path class="dash" d="M630 62 V90"/>
 
   <!-- Row 1: left to right -->
   <rect class="box" x="30" y="90" width="200" height="84" rx="10"/>
-  <text class="t" x="130" y="118">Input · 輸入</text>
+  <text class="t" x="130" y="118">1 · Input</text>
   <text class="s" x="130" y="140">audio / transcript</text>
-  <text class="z" x="130" y="160">音檔或既有逐字稿</text>
+  <text class="z" x="130" y="160">audio file or existing transcript</text>
 
   <path class="box" d="M380 82 L470 132 L380 182 L290 132 z"/>
-  <text class="t" x="380" y="130" style="font-size:14px">Transcript?</text>
-  <text class="z" x="380" y="150">已有逐字稿？</text>
+  <text class="t" x="380" y="130" style="font-size:14px">Transcript</text>
+  <text class="t" x="380" y="148" style="font-size:14px">exists?</text>
 
   <rect class="box key" x="530" y="90" width="200" height="84" rx="10"/>
-  <text class="t" x="630" y="118">Local ASR · 本地轉錄</text>
+  <text class="t" x="630" y="118">2 · Local ASR</text>
   <text class="s" x="630" y="140">faster-whisper · int8</text>
-  <text class="z" x="630" y="160">CPU、VAD，不上傳音訊</text>
+  <text class="z" x="630" y="160">CPU + VAD, no upload</text>
 
   <rect class="box" x="770" y="90" width="200" height="84" rx="10"/>
-  <text class="t" x="870" y="118">Transcript · 逐字稿</text>
+  <text class="t" x="870" y="118">Transcript</text>
   <text class="s" x="870" y="140">*-transcript.md/.json</text>
-  <text class="z" x="870" y="160">帶時間戳記</text>
+  <text class="z" x="870" y="160">timestamped segments</text>
 
   <path class="line" d="M230 132 H286" marker-end="url(#arrow)"/>
   <path class="line" d="M470 132 H526" marker-end="url(#arrow)"/>
@@ -57,26 +56,26 @@
 
   <!-- "yes" shortcut -->
   <path class="line" d="M380 182 V232 H830 V286" marker-end="url(#arrow)"/>
-  <text class="lbl" x="560" y="225">yes · 已有逐字稿，略過 ASR</text>
+  <text class="lbl" x="560" y="225">yes · skip ASR</text>
 
   <!-- Row 2: right to left -->
   <rect class="box key" x="770" y="290" width="200" height="84" rx="10"/>
-  <text class="t" x="870" y="318">Draft · 整理草稿</text>
+  <text class="t" x="870" y="318">3 · Draft minutes</text>
   <text class="s" x="870" y="340">templates/minutes.md</text>
-  <text class="z" x="870" y="360">決議／待辦附時間戳證據</text>
+  <text class="z" x="870" y="360">timestamped evidence</text>
 
   <rect class="box key" x="530" y="290" width="200" height="84" rx="10"/>
-  <text class="t" x="630" y="318">Archive · 歸檔</text>
+  <text class="t" x="630" y="318">4 · Archive</text>
   <text class="s" x="630" y="340">meeting_vault.py archive</text>
-  <text class="z" x="630" y="360">分類、命名、重建索引</text>
+  <text class="z" x="630" y="360">categorise, name, re-index</text>
 
   <rect class="box out" x="280" y="290" width="200" height="84" rx="10"/>
   <text class="t" x="380" y="318">Obsidian vault</text>
   <text class="s" x="380" y="340">minutes · transcript · index</text>
-  <text class="z" x="380" y="360">紀錄、逐字稿、分類 README</text>
+  <text class="z" x="380" y="360">notes + category READMEs</text>
 
   <rect class="box out" x="30" y="290" width="200" height="84" rx="10"/>
-  <text class="t" x="130" y="318">Review · 人工審核</text>
+  <text class="t" x="130" y="318">5 · Human review</text>
   <text class="s" x="130" y="340">readback · search</text>
   <text class="z" x="130" y="360">draft → approved</text>
 
@@ -84,6 +83,5 @@
   <path class="line" d="M530 332 H484" marker-end="url(#arrow)"/>
   <path class="line" d="M280 332 H234" marker-end="url(#arrow)"/>
 
-  <text class="z" x="500" y="404">Local by default. Attachments (PDF/PPTX/DOCX) are linked by path, never read.</text>
-  <text class="z" x="500" y="424">預設全程本機處理；附件只記錄路徑，不讀取內容。</text>
+  <text class="z" x="500" y="414">Local by default. Attachments (PDF/PPTX/DOCX) are linked by path, never read.</text>
 </svg>
