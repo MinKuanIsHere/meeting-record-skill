@@ -116,7 +116,9 @@
     const link = suppliedLink || event.currentTarget;
     const url = new URL(link.getAttribute('href'), location.href);
     const path = url.searchParams.get('file') || data.default;
-    if (url.pathname !== location.pathname || !files.has(path)) {
+    // "/dir/" and "/dir/index.html" are the same page (GitHub Pages serves the bare directory URL).
+    const page = p => p.replace(/index\.html$/, '');
+    if (page(url.pathname) !== page(location.pathname) || !files.has(path)) {
       event.preventDefault();
       const message = document.createElement('p');
       message.className = 'no-file';
